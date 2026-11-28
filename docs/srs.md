@@ -74,7 +74,7 @@ The complete product covers the seven Theme 2 capabilities plus identity and acc
 | Native mobile application | Web UI access only |
 | Equipment reservation for future dates | Requests are for current borrowing only |
 
-> Note on sprint allocation: Return, Overdue Status, Inventory Reporting, and full catalog management are **in product scope** but planned for later sprints (see Part D). Sprint 1 delivers the vertical slice defined in §4–§6 and `docs/sprints/plan.md` §3.
+> Note on sprint allocation: Sprint 1 delivered the core vertical slice (`F-01`–`F-05`, `F-10`); Sprint 2 subsequently delivered Return (`F-06`), Overdue Status & Notifications (`F-07`), full Catalog Management/Search/Loans (`F-08`), and `A-11` extensions on `main` (`5f82a8e`), alongside initial Sprint 3 Inventory Reporting summary (`F-09`, `AC-F09-01..03` + `expired_count`). Only `F-09` CSV export (`AC-F09-04`) and the `NFR-07` benchmark (`AC-F09-05`) remain planned for Final Delivery by 13 December 2026 (see `docs/sprints/plan.md`).
 
 ---
 
