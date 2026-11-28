@@ -8,7 +8,7 @@
 >
 > **Public Demo URL:** `https://pewdiy-qtz73ahnlq-as.a.run.app` (Live `main` `5f82a8e` · Cloud Run revision `pewdiy-00010-fd6`)
 >
-> **Team / Students:** ภีพิพัฒน์ ซือสูงเนิน (Peepipat Suesoongnuen) · ID `67070507207` (`Peepipat-Suesoongnuen`) · พลัฏฐ์ อมาตย์ชยาภา (Phalat Amachayapha) · ID `67070507212` (`L0u1sss`)
+> **Team / Students:** ภีพิพัฒน์ ซือสูงเนิน (Peepipat Suesoongnuen · `Peepipat-Suesoongnuen`) · พลัฏฐ์ อมาตย์ชยาภา (Phalat Amachayapha · `L0u1sss`) *(student IDs supplied in restricted LEB2 submission PDF only)*
 
 ---
 
@@ -20,7 +20,7 @@
 | [Part A](#part-a--change-impact-and-updated-contract) | Change request spec, impact traceability table, old/new contract excerpts & PR `#98` review | `EV-L7-A1`, `EV-L7-A2` | Complete |
 | [Part B](#part-b--maintenance-implementation-tdd-and-regression) | Maintenance implementation diff, TDD RED → GREEN, regression, release & GCP deploy | `EV-L7-B1`–`EV-L7-B4` | Complete |
 | [Part C](#part-c--software-maintenance-and-quality-metrics) | Five objective engineering metrics, reconcilable source tables, and `<= 100`-word interpretation | `EV-L7-C1`, `EV-L7-C2` | Complete |
-| [Part D](#part-d--release-readiness-and-submission-sign-off) | Release readiness checklist, technical debt, retrospective, contributions & Sec. 5 submission check | `EV-L7-D1`–`EV-L7-D3` | Complete |
+| [Part D](#part-d--release-readiness-and-submission-sign-off) | Release readiness checklist, technical debt, retrospective, contributions & Sec. 5 submission check | `EV-L7-D1`–`EV-L7-D3` | Technical Content Complete *(submission PDF packaging handled outside Git)* |
 
 ---
 
@@ -488,10 +488,10 @@ As of `2026-11-26T13:15Z`, `sprint/2-staging` integrated 9 PRs with 33/34 (97.1%
 
 #### Team Contributions
 
-| Team Member | Student ID | Primary Roles & Deliverables | Verification & Review Contributions |
+| Team Member | GitHub Handle | Primary Roles & Deliverables | Verification & Review Contributions |
 | --- | --- | --- | --- |
-| ภีพิพัฒน์ ซือสูงเนิน (Peepipat Suesoongnuen / `Peepipat-Suesoongnuen`) | `67070507207` | Authored Sprint 2/3 contract reconciliation (`PR #98`), `ARCH-01` Phase P4 & `F-06`–`F-11` implementation PRs (`#107`–`#112`, `#114`, `#116`), `F-09` expiry fix (`PR #120`), and Lab 7 Parts A–D evidence (`#117` / `PR #118`) | Executed local builds/tests (`d4b1142`, `69cdd78`, `afaac8c`), opened Release PR `#119`, verified Cloud Run `pewdiy-00010-fd6` live smoke checks |
-| พลัฏฐ์ อมาตย์ชยาภา (Phalat Amachayapha / `L0u1sss`) | `67070507212` | Independent peer reviewer across all merged window PRs (`#96`, `#98`, `#107`–`#112`, `#114`, `#116`, `#118`, `#119`, `#120`), including 9-round contract review on `PR #98` and P1 `expired_count` catch on `PR #119` | Enforced SRS/SDS contract alignment, edge-case guards, and `CHANGES_REQUESTED` → `APPROVED` + merge gates for `sprint/2-staging` and `main` (`5f82a8e`) |
+| ภีพิพัฒน์ ซือสูงเนิน (Peepipat Suesoongnuen) | `Peepipat-Suesoongnuen` | Authored Sprint 2/3 contract reconciliation (`PR #98`), `ARCH-01` Phase P4 & `F-06`–`F-11` implementation PRs (`#107`–`#112`, `#114`, `#116`), `F-09` expiry fix (`PR #120`), and Lab 7 Parts A–D evidence (`#117` / `PR #118`) | Executed local builds/tests (`d4b1142`, `69cdd78`, `afaac8c`), opened Release PR `#119`, verified Cloud Run `pewdiy-00010-fd6` live smoke checks |
+| พลัฏฐ์ อมาตย์ชยาภา (Phalat Amachayapha) | `L0u1sss` | Independent peer reviewer across all merged window PRs (`#96`, `#98`, `#107`–`#112`, `#114`, `#116`, `#118`, `#119`, `#120`), including 9-round contract review on `PR #98` and P1 `expired_count` catch on `PR #119` | Enforced SRS/SDS contract alignment, edge-case guards, and `CHANGES_REQUESTED` → `APPROVED` + merge gates for `sprint/2-staging` and `main` (`5f82a8e`) |
 
 #### AI-Use Declaration
 
@@ -514,4 +514,4 @@ An AI coding and planning assistant was used to assist with drafting updated con
 | 3 | **Part B:** TDD RED failure evidence, GREEN diff (`PR #109`), full regression results, peer-review, `main` release & GCP deploy | `EV-L7-B1`–`EV-L7-B4` ([Part B](#part-b--maintenance-implementation-tdd-and-regression)) | Complete (`PR #119` `5f82a8e`, `Deploy demo` `45870992457`, `pewdiy-00010-fd6`) |
 | 4 | **Part C:** Five dated objective metrics, reconcilable source tables, and `<= 100`-word interpretation | `EV-L7-C1`, `EV-L7-C2` ([Part C](#part-c--software-maintenance-and-quality-metrics)) | Complete (`84` words) |
 | 5 | **Part D:** Release readiness checklist + explicit verdict, technical debt table, 3 retrospective answers (1–2 sentences each), contributions/AI-use/limitations | `EV-L7-D1`–`EV-L7-D3` ([Part D](#part-d--release-readiness-and-submission-sign-off)) | Complete (`READY` for Maintained Sprint 1 Scope) |
-| 6 | **Submission Packaging:** Student names/IDs filled, no secrets/credentials exposed, clickable links & legible evidence in final PDF | Header & Sec. D.4 (tracked Markdown source; final HTML/PDF package is generated locally outside this repo) | Pending LEB2 PDF export (tracked Markdown ready; local HTML/PDF deliverable is untracked outside repo) |
+| 6 | **Submission Packaging:** No secrets, credentials, or personal student IDs exposed in public Git; student IDs and clickable/legible final PDF exported locally outside Git for LEB2 | Header & Sec. D.4 (tracked Markdown source; final HTML/PDF package is generated locally outside this repo) | Technical Content Complete · Packaging Exported Outside Git (`LEB2`) |
