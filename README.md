@@ -136,7 +136,7 @@ F-01 through F-05 and F-10 were integrated into `sprint/1-staging` together with
 
 > **Current `main` release:** `5f82a8e0bdd52fa85b3e488c96bdafbdc9a6f3cc` ([PR #119](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/pull/119), merged `2026-11-26T17:49:44Z`) · Deployed Cloud Run service `pewdiy` revision `pewdiy-00010-fd6` (`https://pewdiy-qtz73ahnlq-as.a.run.app`) · `CI & Docker Build` run `45870992387` & `Deploy demo` run `45870992457` (both `success`).
 >
-> **Automated test suites in repository:** `20` server test files (`server/tests/*.test.ts`), `9` client test files (`client/src/test/*.test.ts*`), and `8` Playwright E2E spec files (`e2e/specs/*.spec.ts`).
+> **Automated test suites:** `22` server test files on candidate `sprint/3-staging@94a33e0` (`server/tests/*.test.ts`; `20` on deployed `main@5f82a8e`), `9` client test files (`client/src/test/*.test.ts*`), and `8` Playwright E2E spec files (`e2e/specs/*.spec.ts`).
 >
 > **Sprint 3 release status (2026-12-10):** F-09 category/date filters and CSV export (`AC-F09-04`) and the 100-item `NFR-07` benchmark (`AC-F09-05`) pass on candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`. These changes are not promoted to `main` or deployed. Lab 6 Partner UAT Part B ([Issue #82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) remains blocked; no partner retest or escalation is recorded.
 

@@ -72,7 +72,7 @@ Collectively the three sprints cover the entire product baseline (`docs/traceabi
 
 **Dependencies:** F-06 and F-07 depend on F-05 (loan lifecycle, due dates); F-08 depends on F-02 and F-05. `SRS OQ-03/04/06` and `SRS OQ-02 / A-12` (`Full-return only`) were ratified in `PR #98` (`7e11110`) and implemented across Sprint 2 (`PR #107`–`#116` → `main` `5f82a8e`).
 
-**Expected outcomes:** all Sprint 2 features complete and integrated on `main` (`5f82a8e`, `PR #119`); Sprint 3 (`F-09`) contract defined (`docs/sprints/sprint-3/f-09-inventory-reporting.md`) with summary workflow (`GET /api/reports/summary` + `/reports`, `AC-F09-01..03` + `expired_count`) **implemented and verified** (`#106`/`PR #112` + `PR #120` → `5f82a8e`), while `AC-F09-04` (CSV export) and `AC-F09-05` (`NFR-07` 100-item benchmark) remain scheduled for 13 December; deployed on GCP Cloud Run (`pewdiy-00010-fd6`).
+**Expected outcomes:** all Sprint 2 features complete and integrated on `main` (`5f82a8e`, `PR #119`); Sprint 3 (`F-09`) contract defined (`docs/sprints/sprint-3/f-09-inventory-reporting.md`) with summary workflow (`GET /api/reports/summary` + `/reports`, `AC-F09-01..03` + `expired_count`) **implemented and verified** (`#106`/`PR #112` + `PR #120` → `5f82a8e`). The Deliverable 2 baseline scheduled `AC-F09-04` and `AC-F09-05` for 13 December; both were subsequently verified on candidate `sprint/3-staging@94a33e0` and are not yet promoted to `main`.
 
 **Verification activities:** return/close-accounting tests (BR-09); return atomicity (NFR-06-S2); overdue boundary tests (due date equality is not overdue); catalog-write authorization (BR-06); search; borrower-history isolation (BR-05); full regression of Sprint 1 behavior.
 

@@ -340,7 +340,7 @@ Cloud Run's writable container filesystem is ephemeral, so all durable state liv
 
 Sprint 1, Sprint 2, and the initial Sprint 3 (`F-09` summary) are implemented on `main` `5f82a8e`. `AC-F09-04` API/UI checks and `AC-F09-05`/`NFR-07` benchmark pass on candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`; they are not yet on `main`. [Part B traceability](traceability.md) remains authoritative for requirement-to-sprint allocation and exact test evidence.
 
-| Design concern / basis | Verification scope & evidence (`5f82a8e` Implemented; S3 Remainder Planned) |
+| Design concern / basis | Verification scope & evidence (main baseline and S3 candidate) |
 |---|---|
 | Identity/access — FR-01–FR-05, BR-04/05/06/10, NFR-01/02/03 | **Implemented (S1 & S2):** Valid/invalid login; current-user and logout/expiry/replay; missing credentials; forbidden role (`403` on `/api/reports/summary`, `/api/loans/:id/return`, catalog writes); two-borrower ownership; hash/seed inspection |
 | Catalog/request — FR-06–FR-13, BR-01 | **Implemented (S1 & S2):** Repeatable seed; CRUD/retire/`120/60/1,000` char bounds/search/filter/sort; bundles, approval/cancel, `7d`/`3d` expiry, `5`-pending cap |
