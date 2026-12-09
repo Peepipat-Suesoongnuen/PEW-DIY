@@ -108,7 +108,7 @@ export function ReportsPage() {
           <Alert tone="danger" requestId={error.requestId}>
             {error.message}
           </Alert>
-          <Button variant="secondary" onClick={() => void load()}>
+          <Button variant="secondary" onClick={() => void load(activeFilter)}>
             Retry
           </Button>
         </div>
