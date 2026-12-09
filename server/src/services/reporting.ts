@@ -283,6 +283,15 @@ export class ReportingService {
 
   async exportSummaryCsv(filter: ReportFilter = {}): Promise<string> {
     const report = await this.getSummary(filter);
+    return this.toCsv(report);
+  }
+
+  async exportSummary(filter: ReportFilter = {}): Promise<{ csv: string; businessDate: string }> {
+    const report = await this.getSummary(filter);
+    return { csv: this.toCsv(report), businessDate: report.business_date };
+  }
+
+  private toCsv(report: InventoryReportSummary): string {
     const lines: string[] = [
       "section,id,name,category,status,quantity_total,held_units,quantity_available,availability,borrower_username,due_on,days_overdue",
     ];

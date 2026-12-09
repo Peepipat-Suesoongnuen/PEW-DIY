@@ -55,6 +55,7 @@ export const PROTECTED_ROUTES: ReadonlyArray<{
   { method: "POST", path: "/api/notifications/{notificationId}/read", allowedRoles: ["BORROWER", "CUSTODIAN"] },
   { method: "DELETE", path: "/api/notifications", allowedRoles: ["BORROWER", "CUSTODIAN"] },
   { method: "GET", path: "/api/reports/summary", allowedRoles: ["CUSTODIAN"] },
+  { method: "GET", path: "/api/reports/export", allowedRoles: ["CUSTODIAN"] },
 ];
 
 export function createAuthMiddleware(auth: AuthService, cookieName: string) {

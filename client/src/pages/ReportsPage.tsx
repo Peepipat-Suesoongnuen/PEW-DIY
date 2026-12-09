@@ -77,8 +77,12 @@ export function ReportsPage() {
         <div className="flex flex-wrap gap-2">
           {report ? (
             <>
-              <a className="inline-flex" href={api.getReportExportUrl(activeFilter)} download>
-                <Button variant="secondary" type="button">Export CSV</Button>
+              <a
+                className="inline-flex items-center justify-center gap-2 rounded-control border border-border bg-white px-4 py-2 text-sm font-medium text-text hover:bg-white/50"
+                href={api.getReportExportUrl(activeFilter)}
+                download
+              >
+                Export CSV
               </a>
               <Button variant="secondary" onClick={() => window.print()}>
                 <Printer aria-hidden="true" className="h-4 w-4" />
@@ -104,7 +108,7 @@ export function ReportsPage() {
           <Alert tone="danger" requestId={error.requestId}>
             {error.message}
           </Alert>
-          <Button variant="secondary" onClick={() => void load()}>
+          <Button variant="secondary" onClick={() => void load(activeFilter)}>
             Retry
           </Button>
         </div>
@@ -112,7 +116,7 @@ export function ReportsPage() {
         <Loading label="Generating inventory report…" />
       ) : (
         <div className="space-y-6">
-          <Card title="Report filters">
+          <Card title="Report filters" className="no-print">
             <form
               className="grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto_auto]"
               onSubmit={(event) => {
