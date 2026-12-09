@@ -2,7 +2,7 @@
 
 > **Project:** PEW-DIY — D.I.Y. Room Equipment Borrowing System
 > **Deliverable:** D1-02 Part B / Deliverable 2 Part D — Updated Requirements & Test Traceability | **Issue:** [D1-02]
-> **Status:** Deliverable 2 Baseline (rev 4 — 2026-11-28) | **Language:** English (team decision A-07)
+> **Status:** Deliverable 2 Baseline (rev 5 — 2026-12-09) | **Language:** English (team decision A-07)
 > **Sources of truth:** `docs/srs.md` (rev 8) · `docs/features.md` (rev 3, companion)
 > **Reference:** `project_deliverable_2_v1.pdf` §3.4 — `Requirement → Feature/Responsibility → Sprint → AC or NFR Verification → Planned Test → Actual File/Test or Measurement → Result & Version`
 
@@ -11,7 +11,7 @@
 ## 1. How to Read This Matrix
 
 - **Assessed Release Version:** `main` commit `5f82a8e0bdd52fa85b3e488c96bdafbdc9a6f3cc` (`PR #119`, deployed Cloud Run `pewdiy-00010-fd6`; Sprint 1 continuity anchor: `d079bc6` / `b03c904`).
-- **Verification Discipline (§3.4):** Every implemented AC maps to an actual executed test file and result on `5f82a8e`. Unimplemented or unexecuted Sprint 3 items (`AC-F09-04`, `AC-F09-05` / `NFR-07`) and external gates (Lab 6 Part B `#82`) are marked explicitly as **`PLANNED — NOT EXECUTED`** or **`BLOCKED`** — never `"Done"`.
+- **Verification Discipline (§3.4):** Results are tied to the exact revision. The assessed release baseline is `main` at `5f82a8e`; candidate-branch verification is labeled separately and is not represented as promoted to `main`. Unimplemented or unexecuted items on the assessed baseline and external gates (Lab 6 Part B `#82`) remain explicitly **`PLANNED — NOT EXECUTED`** or **`BLOCKED`** — never `"Done"`.
 
 ---
 
@@ -73,7 +73,7 @@
 | NFR-04 Persistence & durability (restart or redeployment; 0 data loss) | F-10, F-02..F-06 | Sprint 1 / Lab 5 / 2 | `AC-F10-03`, `Lab 5 C-05` | `TEST-F10-03` | `server/tests/restart-e2e.test.ts`, Cloud Run + Cloud SQL `pewdiy-pg` (`pewdiy-00010-fd6`) | **Passed** (`5f82a8e`) |
 | NFR-05 Concurrency safety (0 oversold states) | F-05, F-03 | Sprint 1 | `AC-F05-03..04` | `TEST-F05-03..04` | `server/tests/loan.test.ts`, `server/tests/sprint1-integration.test.ts` | **Passed** (`5f82a8e`) |
 | NFR-06 Transaction atomicity (checkout S1 / return S2; 0 partial updates) | F-05, F-06 | Sprint 1 / 2 | `AC-F05-05`, `AC-F06-05` | `TEST-F05-05`, `TEST-F06-05` | `server/tests/loan.test.ts`, `server/tests/sprint2-integration.test.ts` | **Passed** (`5f82a8e`) |
-| NFR-07 Performance baseline (catalog/report ≤ 100 items, p95 ≤ 2 s) | F-02, F-09 | Sprint 3 | `AC-F09-05` | `TEST-F09-05` | `scripts/benchmark-nfr07.mjs`, `npm run benchmark:nfr07` | **BLOCKED**: benchmark script and package command added; local execution failed before probes because the local PostgreSQL connection rejected the configured password |
+| NFR-07 Performance baseline (catalog/report ≤ 100 items, p95 ≤ 2 s) | F-02, F-09 | Sprint 3 | `AC-F09-05` | `TEST-F09-05` | `scripts/benchmark-nfr07.mjs`, `npm run benchmark:nfr07`, [benchmark evidence](sprints/sprint-3/nfr07-benchmark-evidence.md) | **Passed on candidate** `perf/s3-nfr07-latency-benchmark` (not yet promoted to assessed `main`); p95 `7.47 ms` / `7.51 ms` |
 | NFR-08 Reproducible setup (≤ 15 min via README) | F-10 | Sprint 1 | `AC-F10-04` | `TEST-F10-04` | `docs/verification/sprint-1/run/setup.json`, `README.md`, `docker-compose.yml` | **Passed** (S1 baseline; Lab 5 C-03 Docker verified in CI `45870992387`) |
 | NFR-09 Test automation (non-zero exit on failure) | F-10 | Sprint 1 / 2 | `CI & Docker Build` | `npm run test:ci` | `.github/workflows/ci-docker.yml`, `CI & Docker Build` run `45870992387` (`5f82a8e`) | **Passed** (`5f82a8e`) |
 
@@ -85,9 +85,9 @@
 |---|---:|---:|---:|---|
 | FR | 21 | 21 | 20 full + 1 partial (`FR-20`) | `FR-20` `AC-F09-04` (category/date filter + CSV export) is **IN PROGRESS** |
 | BR | 13 | 13 | 13 | None |
-| NFR | 9 | 9 | 8 | `NFR-07` / `AC-F09-05` (formal 100-item `p95 <= 2s` benchmark) is **BLOCKED** by local DB credentials |
+| NFR | 9 | 9 | 8 on assessed `main`; `NFR-07` passed on candidate | Candidate benchmark passes; promotion to assessed `main` pending |
 | External / Lab 6 Gate | — | — | Part A interim done; Finding 05 & UAT-07 fixed in S2 | Lab 6 Part B ([Issue #82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) remains **BLOCKED** (partner handoff missing); Partner retest of Finding 05 pending |
 
 ---
 
-*Document history: rev 1–2 created in Deliverable 1. Rev 3 (2026-11-23) aligned Sprint 2/3 rows with SRS rev 6. Rev 4 (2026-11-28, Deliverable 2 Part D): expanded to full 7-column `Requirement → Feature → Sprint → AC/NFR → Planned Test → Actual File/Measurement → Result & Version` matrix against `main` `5f82a8e`, and explicitly disclosed `AC-F09-04`, `AC-F09-05`/`NFR-07`, and Lab 6 Part B `#82` gaps.*
+*Document history: rev 1–2 created in Deliverable 1. Rev 3 (2026-11-23) aligned Sprint 2/3 rows with SRS rev 6. Rev 4 (2026-11-28, Deliverable 2 Part D): expanded to full 7-column `Requirement → Feature → Sprint → AC/NFR → Planned Test → Actual File/Measurement → Result & Version` matrix against `main` `5f82a8e`, and explicitly disclosed `AC-F09-04`, `AC-F09-05`/`NFR-07`, and Lab 6 Part B `#82` gaps. Rev 5 (2026-12-09): recorded candidate-branch NFR-07 benchmark evidence while retaining the `main` assessment baseline.*
