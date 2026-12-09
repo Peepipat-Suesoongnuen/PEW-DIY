@@ -58,7 +58,36 @@
 
 ---
 
-## 5. Definition of Done & Revision History
+## 5. AC-F09-04 Filter and CSV Contract
+
+The Custodian report filter is shared by `GET /api/reports/summary` and `GET /api/reports/export`.
+
+| Query parameter | Validation | Behavior |
+|---|---|---|
+| `category` | Optional string, trimmed, at most 60 characters; arrays and longer values return `400 VALIDATION_ERROR` | Case-insensitive exact match against `equipment.category`. |
+| `from` | Optional valid `YYYY-MM-DD` calendar date in `Asia/Bangkok` | Inclusive lower bound on request `created_at` and loan `checkout_at`. |
+| `to` | Optional valid `YYYY-MM-DD` calendar date in `Asia/Bangkok` | Inclusive upper bound on request `created_at` and loan `checkout_at`. |
+| `from` + `to` | `from` must not be after `to` | An inverted range returns `400 VALIDATION_ERROR`. |
+
+Both endpoints return the standard JSON error envelope for invalid filters. Summary filtering applies category to inventory, request aggregates, and loans; date range applies to request/loan aggregates. The `categories` list remains distinct and sorted regardless of the active category filter.
+
+`GET /api/reports/export` is Custodian-only. Anonymous requests return `401 UNAUTHENTICATED`; Borrowers receive `403 FORBIDDEN`. Denials and validation errors must be JSON and must not contain CSV bytes. A successful response uses:
+
+- `Content-Type: text/csv; charset=utf-8`
+- `Content-Disposition: attachment; filename="pewdiy-inventory-report-<business_date>.csv"` where `business_date` is the report's `Asia/Bangkok` date
+- `Cache-Control: no-store`
+
+The CSV uses RFC 4180 quoting and CRLF record separators. Its exact header is:
+
+```text
+section,id,name,category,status,quantity_total,held_units,quantity_available,availability,borrower_username,due_on,days_overdue
+```
+
+Rows are filtered `INVENTORY` records followed by filtered `OVERDUE_LOAN` records. Every cell is quoted and any value beginning with `=`, `+`, `-`, `@`, tab, or carriage return is prefixed with an apostrophe before quoting; embedded double quotes are doubled.
+
+---
+
+## 6. Definition of Done & Revision History
 - Deliverable 2 Part C delivers `AC-F09-01..03` + `expired_count` (`TEST-F09-01..03` **Passed** on `main` `5f82a8e`) and tracks `AC-F09-04..05` in the Remaining-Work Plan for 13 December.
 - **Rev 1–2 (2026-11-23):** Initial Sprint 3 contract created during Sprint 2 per `project_deliverable_2_v1.pdf` §3.3; status marked Contracted/Planned pending Issues #99/#100.
 - **Rev 3 (2026-11-28):** Updated status to reflect implemented & verified `AC-F09-01..03` (`#106`/`PR #112` `9e8a5e3` + `PR #120` `7dbf137` → `main` `5f82a8e`) while keeping `AC-F09-04` and `AC-F09-05` explicitly `Planned — Not Executed`.
