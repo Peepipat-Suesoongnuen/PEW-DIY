@@ -181,7 +181,7 @@ test("Sprint 2 F-08 E2E: Custodian catalog CRUD/retire and Borrower search/filte
     );
     await cPage.getByLabel("Category").selectOption("Measurement");
     await cPage.getByLabel("From").fill("2026-11-01");
-    await cPage.getByLabel("To").fill("2026-12-31");
+    await cPage.getByLabel("To", { exact: true }).fill("2026-12-31");
     await cPage.getByRole("button", { name: "Apply filters" }).click();
     expect((await filteredSummary).status()).toBe(200);
 
