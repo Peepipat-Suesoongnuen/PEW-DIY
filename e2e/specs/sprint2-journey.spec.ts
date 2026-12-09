@@ -176,6 +176,24 @@ test("Sprint 2 F-08 E2E: Custodian catalog CRUD/retire and Borrower search/filte
     await cPage.goto("/reports");
     await expect(cPage.getByRole("heading", { name: "Inventory & Loan Report" })).toBeVisible();
     await expect(cPage.getByText("Fluke 87V").first()).toBeVisible();
+    const filteredSummary = cPage.waitForResponse((response) =>
+      response.url().includes("/api/reports/summary?category=Meters&from=2026-11-01&to=2026-12-31"),
+    );
+    await cPage.getByLabel("Category").selectOption("Meters");
+    await cPage.getByLabel("From").fill("2026-11-01");
+    await cPage.getByLabel("To").fill("2026-12-31");
+    await cPage.getByRole("button", { name: "Apply filters" }).click();
+    expect((await filteredSummary).status()).toBe(200);
+
+    const custodianExport = await cPage.request.get(
+      "/api/reports/export?category=Meters&from=2026-11-01&to=2026-12-31",
+    );
+    expect(custodianExport.status()).toBe(200);
+    expect(custodianExport.headers()["content-type"]).toContain("text/csv");
+    expect(await custodianExport.text()).toContain("section,id,name,category,status");
+    const borrowerExport = await bPage.request.get("/api/reports/export");
+    expect(borrowerExport.status()).toBe(403);
+    expect((await borrowerExport.json()).error.code).toBe("FORBIDDEN");
   } finally {
     await Promise.all([borrowerCtx?.close(), staffCtx?.close()]);
     if (proc && proc.exitCode === null) {

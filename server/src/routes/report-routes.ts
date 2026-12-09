@@ -40,8 +40,7 @@ export function createReportRouter(auth: AuthService, cookieName: string, servic
           from: req.query.from,
           to: req.query.to,
         });
-        const csv = await service.exportSummaryCsv(filter);
-        const businessDate = new Date().toISOString().slice(0, 10);
+        const { csv, businessDate } = await service.exportSummary(filter);
         res.setHeader("Content-Type", "text/csv; charset=utf-8");
         res.setHeader("Content-Disposition", `attachment; filename="pewdiy-inventory-report-${businessDate}.csv"`);
         res.setHeader("Cache-Control", "no-store");

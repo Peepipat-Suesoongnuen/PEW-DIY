@@ -188,6 +188,8 @@ describe("Sprint 3 F-09 ReportsPage (TEST-F09-02/03)", () => {
                 days_overdue: 2,
               },
             ],
+            categories: ["Meters", "Tools"],
+            filters: {},
           },
         });
       }
@@ -280,6 +282,8 @@ describe("Sprint 3 F-09 ReportsPage (TEST-F09-02/03)", () => {
               loans: { active_count: 11, return_pending_count: 0, returned_count: 0, overdue_count: 11 },
               items: manyItems,
               overdue_loans: manyOverdue,
+              categories: ["Tools"],
+              filters: {},
             },
           });
         }
@@ -308,5 +312,84 @@ describe("Sprint 3 F-09 ReportsPage (TEST-F09-02/03)", () => {
     expect(screen.getByText("Overdue Gear 11")).toBeInTheDocument();
     expect(screen.getByText("Showing 1–10 of 12")).toBeInTheDocument();
     expect(screen.queryByText("Report Item 11")).not.toBeInTheDocument();
+  });
+
+  it("applies category/date filters, resets them, rejects inverted dates, and links to filtered CSV", async () => {
+    const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+      const path = String(input);
+      if (path === "/api/auth/me") {
+        return response(200, { data: { user: { id: "c1", username: "Staff", role: "CUSTODIAN" } } });
+      }
+      if (path.startsWith("/api/reports/summary")) {
+        return response(200, {
+          data: {
+            generated_at: "2026-11-26T10:00:00Z",
+            business_date: "2026-11-26",
+            inventory: {
+              total_items: 1,
+              active_items: 1,
+              retired_items: 0,
+              total_units: 4,
+              held_units: 0,
+              available_units: 4,
+              unavailable_active_items: 0,
+            },
+            requests: { pending_count: 0, approved_count: 0, rejected_count: 0, cancelled_count: 0, checked_out_count: 0, expired_count: 0 },
+            loans: { active_count: 0, return_pending_count: 0, returned_count: 0, overdue_count: 0 },
+            items: [],
+            overdue_loans: [],
+            categories: ["Electronics", "Tools"],
+            filters: {},
+          },
+        });
+      }
+      throw new Error(`Unexpected fetch: ${path}`);
+    });
+    vi.stubGlobal("fetch", fetcher);
+
+    render(
+      <MemoryRouter initialEntries={["/reports"]}>
+        <SessionProvider>
+          <Routes>
+            <Route path="/reports" element={<ReportsPage />} />
+          </Routes>
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+
+    const category = await screen.findByLabelText("Category");
+    const from = screen.getByLabelText("From");
+    const to = screen.getByLabelText("To");
+    const exportLink = screen.getByRole("link", { name: "Export CSV" });
+    expect(exportLink).toHaveAttribute("href", "/api/reports/export");
+    expect(exportLink).toHaveAttribute("download");
+    expect(screen.getByRole("heading", { name: "Report filters" }).closest("section")).toHaveClass("no-print");
+
+    fireEvent.change(category, { target: { value: "Electronics" } });
+    fireEvent.change(from, { target: { value: "2026-11-01" } });
+    fireEvent.change(to, { target: { value: "2026-11-30" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    await waitFor(() => {
+      expect(fetcher).toHaveBeenCalledWith(
+        "/api/reports/summary?category=Electronics&from=2026-11-01&to=2026-11-30",
+        expect.anything(),
+      );
+    });
+    expect(screen.getByRole("link", { name: "Export CSV" })).toHaveAttribute(
+      "href",
+      "/api/reports/export?category=Electronics&from=2026-11-01&to=2026-11-30",
+    );
+
+    fireEvent.change(from, { target: { value: "2026-12-01" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    expect(await screen.findByText("From date must not be after to date.")).toBeInTheDocument();
+    expect(fetcher).toHaveBeenCalledTimes(3);
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await waitFor(() => expect(fetcher).toHaveBeenCalledWith("/api/reports/summary", expect.anything()));
+    expect(category).toHaveValue("");
+    expect(from).toHaveValue("");
+    expect(to).toHaveValue("");
+    expect(screen.getByRole("link", { name: "Export CSV" })).toHaveAttribute("href", "/api/reports/export");
   });
 });
