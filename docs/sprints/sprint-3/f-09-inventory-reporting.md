@@ -1,7 +1,7 @@
 # F-09 — Inventory Reporting (Sprint 3 Contract & Deliverable 2 Progress)
 
 > **Contract:** Sprint 3 · Feature `F-09`  
-> **Revision:** 3 — 2026-11-28 · **Status:** Partial Implementation Verified on `main` (`5f82a8e`: `AC-F09-01..03` + `expired_count` via `#106`/`PR #112` & `PR #120`); `AC-F09-04` (CSV export / filters) & `AC-F09-05` (`NFR-07` 100-item benchmark) remain **Planned for 13 December 2026**
+> **Revision:** 4 — 2026-12-09 · **Status:** Sprint 3 implementation in progress on `sprint/3-staging`; `AC-F09-04` adds category/date filters and Custodian CSV export, and `AC-F09-05` uses the isolated `NFR-07` benchmark.
 
 ---
 
@@ -41,7 +41,7 @@
 | **AC-F09-01** | Custodian calling `GET /api/reports/summary` receives `200` with accurate live aggregates matching persisted `equipment`, `borrowing_requests`, and `loans` (including `overdue_count` in `Asia/Bangkok` and `expired_count`). | **Implemented & Verified** (`#106`/`PR #112` `9e8a5e3`, `PR #120` `7dbf137` → `main` `5f82a8e`) |
 | **AC-F09-02** | Anonymous caller receives `401`; Borrower calling `GET /api/reports/summary` (or navigating to `/reports`) receives `403 FORBIDDEN` without inventory/loan summary leaks. | **Implemented & Verified** (`#106`/`PR #112` `9e8a5e3` → `main` `5f82a8e`) |
 | **AC-F09-03** | Custodian `/reports` UI renders inventory/loan/overdue/expired summary cards and per-item availability table accurately after checkout/return mutations. | **Implemented & Verified** (`#106`/`PR #112` `9e8a5e3`, `PR #120` `7dbf137` → `main` `5f82a8e`) |
-| **AC-F09-04** | Category/date-range report filter and CSV export (read-only) work accurately for Custodians and reject Borrowers (`403`). | **Planned — Not Implemented** (Sprint 3 completion by 13 Dec) |
+| **AC-F09-04** | Category/date-range report filter and CSV export (read-only) work accurately for Custodians and reject Borrowers (`403`). | **Implemented — Verification in Progress** (`server/src/services/reporting.ts`, `server/src/routes/report-routes.ts`, `client/src/pages/ReportsPage.tsx`) |
 | **AC-F09-05** | `NFR-07` baseline timing benchmark: `GET /api/equipment` and `GET /api/reports/summary` with 100 seeded items complete at `p95 <= 2000 ms` locally. | **Planned — Not Executed** (Sprint 3 verification by 13 Dec) |
 
 ---
@@ -53,7 +53,7 @@
 | **TEST-F09-01** | AC-F09-01 | API/DB integration | Seeded active/retired items, pending/approved/expired requests, active/overdue/returned loans; `C-A` | `GET /api/reports/summary` → `200`, all inventory/loan/request/overdue/expired counts match SQL ground truth | **Passed** (`server/tests/sprint2-integration.test.ts` on `5f82a8e`) |
 | **TEST-F09-02** | AC-F09-02 | API/DB integration | Valid `B-A` session and anonymous client | Anonymous → `401`; `B-A` → `403 FORBIDDEN` with zero summary data | **Passed** (`server/tests/sprint2-integration.test.ts` on `5f82a8e`) |
 | **TEST-F09-03** | AC-F09-03 | UI/E2E | `C-A` browser after checkout/return; `B-A` browser | `C-A` opens `/reports` and verifies counts match DB; `B-A` sees access denied | **Passed** (`client/src/test/notifications-reports.test.tsx`, `e2e/specs/sprint2-journey.spec.ts` on `5f82a8e`) |
-| **TEST-F09-04** | AC-F09-04 | API/DB + UI | Category filter + CSV export (`C-A`, `B-A`) | Filtered totals & CSV rows match; `B-A` gets `403` | **Planned — Not Executed** (Sprint 3) |
+| **TEST-F09-04** | AC-F09-04 | API/DB + UI | Category filter + CSV export (`C-A`, `B-A`) | Filtered totals & CSV rows match; `B-A` gets `403` | **In Progress** (`server/tests/reporting-export.test.ts`; route/UAT evidence pending) |
 | **TEST-F09-05** | AC-F09-05 | Performance check | 100 synthetic catalog items + active loans | Measure 20 repeated requests; `p95 <= 2000 ms` | **Planned — Not Executed** (Sprint 3) |
 
 ---

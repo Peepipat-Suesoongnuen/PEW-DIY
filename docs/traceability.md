@@ -38,7 +38,7 @@
 | FR-17 Borrower requests return; Custodian confirms return → restore stock | F-06 | Sprint 2 | `AC-F06-01..06` | `TEST-F06-01..06` | `server/tests/sprint2-integration.test.ts`, `client/src/test/loan.test.tsx`, `e2e/specs/sprint2-journey.spec.ts` | **Passed** (`5f82a8e`) |
 | FR-18 Custodian views all room loans (active, return-pending, overdue, history) | F-08 | Sprint 2 | `AC-F08-05..06` | `TEST-F08-05..06` | `server/tests/sprint2-integration.test.ts`, `client/src/test/loan.test.tsx`, `e2e/specs/sprint2-journey.spec.ts` | **Passed** (`5f82a8e`) |
 | FR-19 Overdue computation, overdue list, & dismissible/clearable alerts | F-07 | Sprint 2 | `AC-F07-01..05` | `TEST-F07-01..05` | `server/tests/sprint2-rules.test.ts`, `server/tests/sprint2-integration.test.ts`, `client/src/test/notifications-reports.test.tsx` | **Passed** (`5f82a8e`) |
-| FR-20 Inventory reports/summaries (`Summary` + `/reports` + `expired_count` vs CSV export) | F-09 | Sprint 3 | `AC-F09-01..03` (done); `AC-F09-04` (gap) | `TEST-F09-01..03`; `TEST-F09-04` | `server/tests/sprint2-integration.test.ts`, `client/src/test/notifications-reports.test.tsx`, `e2e/specs/sprint2-journey.spec.ts` | **Partial (`5f82a8e`)**: `AC-F09-01..03` **Passed**; `AC-F09-04` **PLANNED — NOT IMPLEMENTED** |
+| FR-20 Inventory reports/summaries (`Summary` + `/reports` + `expired_count` vs CSV export) | F-09 | Sprint 3 | `AC-F09-01..03` (done); `AC-F09-04` (implementation) | `TEST-F09-01..03`; `TEST-F09-04` | `server/tests/reporting-export.test.ts`, `server/src/services/reporting.ts`, `server/src/routes/report-routes.ts`, `client/src/pages/ReportsPage.tsx` | **In Progress on `sprint/3-staging`**: `AC-F09-01..03` passed historically; `AC-F09-04` implementation and route/UAT verification remain pending |
 | FR-21 Borrower borrow/return history | F-08 | Sprint 2 | `AC-F08-05` | `TEST-F08-05` | `server/tests/sprint2-integration.test.ts`, `client/src/test/loan.test.tsx` | **Passed** (`5f82a8e`) |
 
 ---
@@ -73,7 +73,7 @@
 | NFR-04 Persistence & durability (restart or redeployment; 0 data loss) | F-10, F-02..F-06 | Sprint 1 / Lab 5 / 2 | `AC-F10-03`, `Lab 5 C-05` | `TEST-F10-03` | `server/tests/restart-e2e.test.ts`, Cloud Run + Cloud SQL `pewdiy-pg` (`pewdiy-00010-fd6`) | **Passed** (`5f82a8e`) |
 | NFR-05 Concurrency safety (0 oversold states) | F-05, F-03 | Sprint 1 | `AC-F05-03..04` | `TEST-F05-03..04` | `server/tests/loan.test.ts`, `server/tests/sprint1-integration.test.ts` | **Passed** (`5f82a8e`) |
 | NFR-06 Transaction atomicity (checkout S1 / return S2; 0 partial updates) | F-05, F-06 | Sprint 1 / 2 | `AC-F05-05`, `AC-F06-05` | `TEST-F05-05`, `TEST-F06-05` | `server/tests/loan.test.ts`, `server/tests/sprint2-integration.test.ts` | **Passed** (`5f82a8e`) |
-| NFR-07 Performance baseline (catalog/report ≤ 100 items, p95 ≤ 2 s) | F-02, F-09 | Sprint 3 | `AC-F09-05` | `TEST-F09-05` | **Planned formal 100-item timing benchmark** | **PLANNED — NOT EXECUTED** (target 13 Dec) |
+| NFR-07 Performance baseline (catalog/report ≤ 100 items, p95 ≤ 2 s) | F-02, F-09 | Sprint 3 | `AC-F09-05` | `TEST-F09-05` | `scripts/benchmark-nfr07.mjs`, `npm run benchmark:nfr07` | **BLOCKED**: benchmark script and package command added; local execution failed before probes because the local PostgreSQL connection rejected the configured password |
 | NFR-08 Reproducible setup (≤ 15 min via README) | F-10 | Sprint 1 | `AC-F10-04` | `TEST-F10-04` | `docs/verification/sprint-1/run/setup.json`, `README.md`, `docker-compose.yml` | **Passed** (S1 baseline; Lab 5 C-03 Docker verified in CI `45870992387`) |
 | NFR-09 Test automation (non-zero exit on failure) | F-10 | Sprint 1 / 2 | `CI & Docker Build` | `npm run test:ci` | `.github/workflows/ci-docker.yml`, `CI & Docker Build` run `45870992387` (`5f82a8e`) | **Passed** (`5f82a8e`) |
 
@@ -83,9 +83,9 @@
 
 | Set | Total | Mapped | Implemented & Verified | Uncovered / Remaining Gap |
 |---|---:|---:|---:|---|
-| FR | 21 | 21 | 20 full + 1 partial (`FR-20`) | `FR-20` `AC-F09-04` (category/date filter + CSV export) is **PLANNED — NOT IMPLEMENTED** (target 13 Dec) |
+| FR | 21 | 21 | 20 full + 1 partial (`FR-20`) | `FR-20` `AC-F09-04` (category/date filter + CSV export) is **IN PROGRESS** |
 | BR | 13 | 13 | 13 | None |
-| NFR | 9 | 9 | 8 | `NFR-07` / `AC-F09-05` (formal 100-item `p95 <= 2s` benchmark) is **PLANNED — NOT EXECUTED** (target 13 Dec) |
+| NFR | 9 | 9 | 8 | `NFR-07` / `AC-F09-05` (formal 100-item `p95 <= 2s` benchmark) is **BLOCKED** by local DB credentials |
 | External / Lab 6 Gate | — | — | Part A interim done; Finding 05 & UAT-07 fixed in S2 | Lab 6 Part B ([Issue #82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) remains **BLOCKED** (partner handoff missing); Partner retest of Finding 05 pending |
 
 ---

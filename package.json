@@ -21,6 +21,7 @@
     "audit:sprint1": "node scripts/audit-sprint1-evidence.mjs",
     "rehearse:sprint1": "node scripts/rehearse-setup.mjs",
     "seed": "tsx server/src/db/seed.ts"
+    ,"benchmark:nfr07": "node --import tsx scripts/benchmark-nfr07.mjs"
   },
   "repository": {
     "type": "git",

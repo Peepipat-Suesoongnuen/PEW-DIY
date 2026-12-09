@@ -7,6 +7,61 @@ import { isRequestExpired } from "./borrowing-request";
 import { listEquipment, type EquipmentView } from "./catalog";
 import { businessDateInZone, isLoanOverdue } from "./loan";
 
+export interface ReportFilter {
+  category?: string;
+  from?: string;
+  to?: string;
+}
+
+export class ReportingError extends Error {
+  constructor(
+    public readonly status: number,
+    public readonly code: string,
+    public readonly safeMessage: string,
+  ) {
+    super(code);
+    this.name = "ReportingError";
+  }
+}
+
+function validCalendarDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year!, month! - 1, day!));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month! - 1 && date.getUTCDate() === day;
+}
+
+export function validateReportFilter(input: {
+  category?: unknown;
+  from?: unknown;
+  to?: unknown;
+}): ReportFilter {
+  const invalid = (message: string) => new ReportingError(400, "VALIDATION_ERROR", message);
+  let category: string | undefined;
+  if (input.category !== undefined) {
+    if (typeof input.category !== "string") throw invalid("Invalid category.");
+    category = input.category.trim();
+    if (category.length > 60) throw invalid("category must be at most 60 characters.");
+  }
+  const parseDate = (value: unknown, name: "from" | "to"): string | undefined => {
+    if (value === undefined) return undefined;
+    if (typeof value !== "string" || !validCalendarDate(value)) {
+      throw invalid(`Invalid ${name} date.`);
+    }
+    return value;
+  };
+  const from = parseDate(input.from, "from");
+  const to = parseDate(input.to, "to");
+  if (from && to && from > to) throw invalid("from must not be after to.");
+  return { category: category || undefined, from, to };
+}
+
+export function escapeCsvCell(value: unknown): string {
+  let text = value === null || value === undefined ? "" : String(value);
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
 export interface ReportItemSummary extends EquipmentView {
   held_units: number;
 }
@@ -49,6 +104,8 @@ export interface InventoryReportSummary {
   };
   items: ReportItemSummary[];
   overdue_loans: OverdueLoanSummary[];
+  filters: ReportFilter;
+  categories: string[];
 }
 
 function diffDays(today: string, dueOn: string): number {
@@ -61,7 +118,7 @@ export class ReportingService {
     private readonly options: { timeZone?: string; now?: () => Date } = {},
   ) {}
 
-  async getSummary(): Promise<InventoryReportSummary> {
+  async getSummary(filter: ReportFilter = {}): Promise<InventoryReportSummary> {
     const tz = this.options.timeZone || "Asia/Bangkok";
     const now = (this.options.now ?? (() => new Date()))();
     const today = businessDateInZone(now, tz);
@@ -70,7 +127,11 @@ export class ReportingService {
     try {
       await client.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
 
-      const rawItems = await listEquipment(client, { status: "ALL", sort: "name_asc" });
+      const rawItems = await listEquipment(client, { status: "ALL", sort: "name_asc", category: filter.category });
+      const categoriesResult = await client.query(
+        `SELECT DISTINCT category FROM equipment WHERE category IS NOT NULL AND BTRIM(category) <> '' ORDER BY category ASC`,
+      );
+      const categories = categoriesResult.rows.map((row) => String(row.category));
       let active_items = 0;
       let retired_items = 0;
       let total_units = 0;
@@ -92,9 +153,26 @@ export class ReportingService {
       });
       const held_units = total_units - available_units;
 
+      const reqParams: unknown[] = [];
+      const reqConditions: string[] = [];
+      if (filter.category) {
+        reqParams.push(filter.category);
+        reqConditions.push(`LOWER(BTRIM(e.category)) = LOWER(BTRIM($${reqParams.length}))`);
+      }
+      if (filter.from) {
+        reqParams.push(filter.from);
+        reqConditions.push(`(r.created_at AT TIME ZONE 'Asia/Bangkok')::date >= $${reqParams.length}::date`);
+      }
+      if (filter.to) {
+        reqParams.push(filter.to);
+        reqConditions.push(`(r.created_at AT TIME ZONE 'Asia/Bangkok')::date <= $${reqParams.length}::date`);
+      }
       const reqRows = await client.query(
         `SELECT r.approval_status, r.expires_at, EXISTS (SELECT 1 FROM loans l WHERE l.request_id = r.id) AS fulfilled
-         FROM borrowing_requests r`,
+         FROM borrowing_requests r
+         JOIN equipment e ON e.id = r.equipment_id
+         ${reqConditions.length ? `WHERE ${reqConditions.join(" AND ")}` : ""}`,
+        reqParams,
       );
       const requests = {
         pending_count: 0,
@@ -114,6 +192,20 @@ export class ReportingService {
         else if (r.approval_status === "CANCELLED") requests.cancelled_count++;
       }
 
+      const loanParams: unknown[] = [];
+      const loanConditions: string[] = [];
+      if (filter.category) {
+        loanParams.push(filter.category);
+        loanConditions.push(`LOWER(BTRIM(e.category)) = LOWER(BTRIM($${loanParams.length}))`);
+      }
+      if (filter.from) {
+        loanParams.push(filter.from);
+        loanConditions.push(`(l.checkout_at AT TIME ZONE 'Asia/Bangkok')::date >= $${loanParams.length}::date`);
+      }
+      if (filter.to) {
+        loanParams.push(filter.to);
+        loanConditions.push(`(l.checkout_at AT TIME ZONE 'Asia/Bangkok')::date <= $${loanParams.length}::date`);
+      }
       const loanRows = await client.query(
         `SELECT l.id, r.equipment_id, e.name AS equipment_name, u.username AS borrower_username,
                 l.quantity_borrowed, l.due_on::text AS due_on, l.return_requested_at, l.returned_at
@@ -121,7 +213,9 @@ export class ReportingService {
          JOIN borrowing_requests r ON r.id = l.request_id
          JOIN equipment e ON e.id = r.equipment_id
          JOIN users u ON u.id = r.borrower_id
+         ${loanConditions.length ? `WHERE ${loanConditions.join(" AND ")}` : ""}
          ORDER BY l.due_on ASC, l.id`,
+        loanParams,
       );
 
       const loans = {
@@ -176,6 +270,8 @@ export class ReportingService {
         loans,
         items,
         overdue_loans,
+        filters: filter,
+        categories,
       };
     } catch (error) {
       await client.query("ROLLBACK");
@@ -183,5 +279,45 @@ export class ReportingService {
     } finally {
       client.release();
     }
+  }
+
+  async exportSummaryCsv(filter: ReportFilter = {}): Promise<string> {
+    const report = await this.getSummary(filter);
+    const lines: string[] = [
+      "section,id,name,category,status,quantity_total,held_units,quantity_available,availability,borrower_username,due_on,days_overdue",
+    ];
+    for (const item of report.items) {
+      lines.push([
+        "INVENTORY",
+        item.id,
+        item.name,
+        item.category,
+        item.catalog_status,
+        item.quantity_total,
+        item.held_units,
+        item.quantity_available,
+        item.availability,
+        "",
+        "",
+        "",
+      ].map(escapeCsvCell).join(","));
+    }
+    for (const loan of report.overdue_loans) {
+      lines.push([
+        "OVERDUE_LOAN",
+        loan.loan_id,
+        loan.equipment_name,
+        "",
+        "",
+        "",
+        loan.quantity_borrowed,
+        "",
+        "",
+        loan.borrower_username,
+        loan.due_on,
+        loan.days_overdue,
+      ].map(escapeCsvCell).join(","));
+    }
+    return `${lines.join("\r\n")}\r\n`;
   }
 }

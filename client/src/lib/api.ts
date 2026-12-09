@@ -83,6 +83,14 @@ export interface InventoryReportSummary {
   };
   items: ReportItemSummary[];
   overdue_loans: OverdueLoanSummary[];
+  filters: ReportFilter;
+  categories: string[];
+}
+
+export interface ReportFilter {
+  category?: string;
+  from?: string;
+  to?: string;
 }
 
 export interface User {
@@ -389,7 +397,20 @@ export const api = {
   clearNotifications() {
     return apiFetch<void>("/api/notifications", { method: "DELETE" });
   },
-  getReportSummary() {
-    return apiFetch<{ data: InventoryReportSummary }>("/api/reports/summary");
+  getReportSummary(filter: ReportFilter = {}) {
+    const params = new URLSearchParams();
+    if (filter.category) params.set("category", filter.category);
+    if (filter.from) params.set("from", filter.from);
+    if (filter.to) params.set("to", filter.to);
+    const query = params.toString();
+    return apiFetch<{ data: InventoryReportSummary }>(`/api/reports/summary${query ? `?${query}` : ""}`);
+  },
+  getReportExportUrl(filter: ReportFilter = {}) {
+    const params = new URLSearchParams();
+    if (filter.category) params.set("category", filter.category);
+    if (filter.from) params.set("from", filter.from);
+    if (filter.to) params.set("to", filter.to);
+    const query = params.toString();
+    return `/api/reports/export${query ? `?${query}` : ""}`;
   },
 };
