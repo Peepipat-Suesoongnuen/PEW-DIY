@@ -2,7 +2,7 @@
 
 > **Project:** PEW-DIY — D.I.Y. Room Equipment Borrowing System
 > **Deliverable:** D1-01 Part A / Deliverable 2 Part D Baseline — SRS and Product Scope
-> **Issue:** [D1-01] | **Status:** Deliverable 2 Baseline (rev 8 — 2026-11-28) | **Language:** English (team decision)
+> **Issue:** [D1-01] | **Status:** Deliverable 2 reconciled candidate (rev 9 - 2026-12-10) | **Language:** English (team decision)
 > **Reference:** `group_work_specs_v1.pdf` (Theme 2: Inventory and Borrowing System), `project_deliverable_1_v1.pdf` §3.1
 >
 > ID conventions: `FR-xx` Functional Requirements · `BR-xx` Business Rules · `NFR-xx` Non-Functional Requirements · `A-xx` Assumptions / Design Decisions · `OQ-xx` Open Questions
@@ -74,7 +74,7 @@ The complete product covers the seven Theme 2 capabilities plus identity and acc
 | Native mobile application | Web UI access only |
 | Equipment reservation for future dates | Requests are for current borrowing only |
 
-> Note on sprint allocation: Sprint 1 delivered the core vertical slice (`F-01`–`F-05`, `F-10`); Sprint 2 subsequently delivered Return (`F-06`), Overdue Status & Notifications (`F-07`), full Catalog Management/Search/Loans (`F-08`), and `A-11` extensions on `main` (`5f82a8e`), alongside initial Sprint 3 Inventory Reporting summary (`F-09`, `AC-F09-01..03` + `expired_count`). Only `F-09` CSV export (`AC-F09-04`) and the `NFR-07` benchmark (`AC-F09-05`) remain planned for Final Delivery by 13 December 2026 (see `docs/sprints/plan.md`).
+> Note on sprint allocation: Sprint 1 delivered the core vertical slice (`F-01`–`F-05`, `F-10`); Sprint 2 delivered Return (`F-06`), Overdue Status & Notifications (`F-07`), Catalog Management/Search/Loans (`F-08`), and the contracted `F-11` request-lifecycle extensions on `main` (`5f82a8e`). Sprint 3 `F-09` summary is on `main`; its filters/CSV export (`AC-F09-04`) and `NFR-07` benchmark (`AC-F09-05`) are implemented and verified on candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`. They are not yet promoted to `main`; see `docs/traceability.md` for candidate results and remaining release/UAT gates.
 
 ---
 
@@ -123,7 +123,7 @@ The complete product covers the seven Theme 2 capabilities plus identity and acc
 | ID | Requirement | Priority / Sprint |
 |---|---|---|
 | FR-19 | The system shall compute Overdue status for active loans whose due date has passed, present an overdue list to Custodians, and show in-app notifications (request approval/rejection, due within 2 days, overdue) that users can mark read or clear. | Sprint 2 |
-| FR-20 | The system shall provide inventory reports/summaries: items with quantities and availability, loans by status, overdue items. | Sprint 3 (contracts & initial summary in D2) |
+| FR-20 | The system shall provide inventory reports/summaries: items with quantities and availability, loans by status, overdue items. | Sprint 3 (summary on `main`; filters/export verified on candidate) |
 | FR-21 | The system shall provide the Borrower's borrow/return history. | Sprint 2 |
 
 ---
@@ -213,4 +213,6 @@ Each rule is stated as testable behavior with its rejection/edge case.
 
 **Revision 7 — 2026-11-25 (Sprint 2 UX & Request Lifecycle Refinement):** added `EXPIRED` status to `FR-12` (`7d` pending / `3d` approved expiration windows), bounded active pending queue (`5` requests/bundles) and bundle size (`10` items) with `1,000`-character `purpose_detail`, and extended `FR-17` with optional whole-bundle Borrower return notices alongside per-item returns.
 
-**Revision 8 — 2026-11-28 (Deliverable 2 Baseline Reconciliation):** added `FR-06`/`FR-09` equipment field-length bounds (`name` ≤ 120, `category` ≤ 60, `description` ≤ 1,000 characters via `#115`) and confirmed `FR-20` initial summary implementation (`GET /api/reports/summary` + `/reports` including `expired_count` via `#106`/`#120`) while keeping CSV export and `NFR-07` formal 100-item benchmark scheduled for 13 December.
+**Revision 8 - 2026-11-28 (Deliverable 2 Baseline Reconciliation):** added `FR-06`/`FR-09` equipment field-length bounds (`name` ≤ 120, `category` ≤ 60, `description` ≤ 1,000 characters via `#115`) and confirmed `FR-20` initial summary implementation (`GET /api/reports/summary` + `/reports` including `expired_count` via `#106`/`#120`).
+
+**Revision 9 - 2026-12-10 (Sprint 3 Candidate Reconciliation):** updated the sprint-completion note to distinguish `main` from candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`; `AC-F09-04` and `AC-F09-05` are verified on that candidate, with release promotion and Lab 6 partner UAT still pending.
