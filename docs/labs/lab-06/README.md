@@ -4,7 +4,7 @@
 >
 > **Source:** `Lab_6_Sprint_1_UAT.pdf`, Parts A–D and submission checklist
 >
-> **Status (Reconciled 2026-11-23):** Part A interim UAT (`UAT-01–UAT-08`) was executed on `pewdiy-uat` (`b03c904`) with `Finding 05` (Minor UX) and `UAT-07 UX Note` carried into Sprint 2 Issues [#99](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/99) / [#100](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/100) for remediation. Although GitHub Issues `#80–#84` and `#90` were closed during Lab 6 submission (`TH-056_P2_lab6_sec131`), formal Part B partner handoff/release/execution evidence, Finding 05 UAT Team confirmation, and the signed §5 final acceptance decision are not yet attached in this repository and remain recorded as `BLOCKED` / `NOT RECORDED` in §1, §4, and §5 below.
+> **Status (Reconciled 2026-12-10):** Part A interim UAT (`UAT-01–UAT-08`) was executed on the recorded 2026-11-22 release. Finding 05 was fixed in Sprint 2 and its UI regression checks pass on candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`; this is not partner retest evidence. GitHub currently reports Issues `#80–#84` and `#90` closed. Part B handoff and independent execution, partner retest/sign-off, instructor/TA escalation, and the signed final acceptance decision are not evidenced here. Part B remains **BLOCKED**; no partner unavailability or escalation is asserted.
 
 ## 1. Purpose, roles, and scope
 
@@ -16,27 +16,27 @@ The automated checks in the evidence pack are supporting evidence only; they do 
 
 ### Current tracker state
 
-GitHub issue states as of 2026-11-22:
+GitHub issue states checked on 2026-12-10:
 
 | Issue | GitHub state | Acceptance evidence |
 |---|---|---|
-| Parent [#80](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/80) | **OPEN** | **INCOMPLETE** — interim partner UAT results are under review; formal signed decision and Part B remain pending. Reopened 2026-11-21; keep open until complete. |
-| Part A [#81](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/81) | **OPEN** | **IN PROGRESS** — isolated UAT deployment (`pewdiy-uat`, `pewdiy_uat`), seed, reset job, and `UAT-08` restart (`pewdiy-uat-00003-8c5`) completed; formal participant names/IDs and final signed per-case records remain pending. |
-| Part B [#82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82) | **OPEN** | **BLOCKED** — partner handoff and independent execution evidence on the partner product are absent. Reopened 2026-11-21. |
-| Part C [#83](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/83) | **OPEN** | **IN PROGRESS** — interim partner v4 report received (Finding 05 + `UAT-07` UX observation); Product Team proposed/accepted Finding 05 as a Minor UX Limitation pending UAT Team agreement; Part B findings remain blocked. |
-| Part D [#84](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/84) | **OPEN** | **PENDING UAT TEAM CONFIRMATION** — awaiting UAT Team agreement on Finding 05 Minor Limitation and signed final decision in §5. |
-| UAT blocker coordination [#90](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/90) | **OPEN** | PEW-DIY UAT environment/credentials delivered privately; partner Part B handoff prerequisites remain blocked. |
+| Parent [#80](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/80) | **CLOSED (GitHub)** | **INCOMPLETE:** interim partner results are recorded, but formal signed decision and Part B remain pending. Issue closure is not acceptance evidence. |
+| Part A [#81](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/81) | **CLOSED (GitHub)** | **INCOMPLETE:** interim execution is recorded; formal participant details and final signed per-case records are not recorded here. |
+| Part B [#82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82) | **CLOSED (GitHub)** | **BLOCKED (External Partner Dependency):** partner handoff, cases, release/access details, and independent execution evidence are absent. Comments document reopening on 2026-11-21; the issue was closed on 2026-11-23. |
+| Part C [#83](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/83) | **CLOSED (GitHub)** | **INCOMPLETE:** interim PEW-DIY findings are recorded; UAT Team confirmation and Part B findings remain outstanding. |
+| Part D [#84](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/84) | **CLOSED (GitHub)** | **NOT RECORDED:** independent UAT Team confirmation and signed final decision are absent. |
+| UAT blocker coordination [#90](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/90) | **CLOSED (GitHub)** | **INCOMPLETE:** the product UAT environment was prepared, but partner Part B handoff prerequisites and escalation evidence are not recorded. |
 
-GitHub state is not completion evidence. Issues #80–#82 were closed by merged PRs #85–#87 on 2026-11-21 and reopened the same day with recorded rationale: those PRs documented pending or blocked UAT work, not completed acceptance. All six tracked issues remain OPEN as of 2026-11-22. Interim partner UAT execution on PEW-DIY (`2026-11-22`) and Product Team API corroboration logs (`pewdiy-uat-00003-8c5`) are recorded below, while formal participant names/IDs, final UAT Team sign-off, and Part B remain pending.
+GitHub state is not completion evidence. The current issue records show all six tracked issues closed; issue #82 comments document that it was reopened on 2026-11-21 because acceptance evidence was missing, then closed on 2026-11-23. The issue's current closed state does not establish partner UAT completion. No partner identity or follow-up attempt is recorded, so this repository cannot establish that the partner was contacted or unresponsive. No instructor/TA escalation is recorded. Do not claim a follow-up, unavailability, or escalation without evidence.
 
 ### Current completion state
 
 | Part | State |
 |---|---|
-| A — PEW-DIY UAT preparation/handoff ([#81](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/81)) | **IN PROGRESS** — `pewdiy-uat` / `pewdiy_uat` provisioned, credentials delivered privately, and interim partner execution (`2026-11-22`) received; formal participant names/IDs and signed per-case records remain pending. |
-| B — Independent UAT of partner product ([#82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) | **BLOCKED** — no partner handoff, case package, release/access details, or test window is recorded; no partner-case execution is evidenced, and no instructor/TA notification is documented. |
-| C — Findings and triage ([#83](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/83)) | **IN PROGRESS** — interim partner v4 report triaged (Finding 05 proposed/accepted by Product Team as Minor UX Limitation, pending UAT Team agreement); Part B findings remain blocked. |
-| D — Fixes/retest/final decision ([#84](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/84)) | **PENDING UAT TEAM CONFIRMATION** — awaiting UAT Team agreement on Finding 05 Minor Limitation and signed final decision in §5 (`Decision: NOT RECORDED`). |
+| A - PEW-DIY UAT preparation/handoff ([#81](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/81)) | **INCOMPLETE:** interim execution is recorded; formal participant details and signed per-case records remain pending. |
+| B - Independent UAT of partner product ([#82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) | **BLOCKED (External Partner Dependency; GitHub issue closed):** no partner identity/handoff, case package, release/access details, test window, independent execution, or instructor/TA escalation is evidenced. |
+| C - Findings and triage ([#83](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/83)) | **INCOMPLETE:** interim PEW-DIY findings are recorded; Finding 05 partner retest/confirmation and Part B findings remain outstanding. |
+| D - Fixes/retest/final decision ([#84](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/84)) | **NOT RECORDED:** partner retest confirmation and signed final decision are absent (`Decision: NOT RECORDED`). |
 
 ## 2. Release handoff — complete before inviting testers
 
@@ -66,8 +66,8 @@ This register tracks who must provide each missing prerequisite and the next saf
 | Current PEW-DIY deployed revision | Product Team deployment owner (`peepipat2549@gmail.com`) | Confirmed on `2026-11-22`: demo `pewdiy` runs `pewdiy-00008-mfk`; isolated UAT `pewdiy-uat` ran initial/pre-restart revision `pewdiy-uat-00002-bnt` (`20:40–21:07` ICT) and was restarted without DB reset for `UAT-08` to current/post-restart revision `pewdiy-uat-00003-8c5` (`21:07` ICT, `100%` traffic, commit `b03c9043533a6dc1f8a6fb958983ddb0da9529c7`, digest `sha256:e636ea0c95b027e68ab07ca550a9ce57f2343f99603391cc161936a220cbc2d4`). | Reconfirm revision only if redeployed; record any further change before §5 sign-off. |
 | Isolated UAT deployment/database, fixture mapping, and reset/cleanup procedure | Product Team deployment owner (`peepipat2549@gmail.com`) | **READY** — `pewdiy-uat` (`https://pewdiy-uat-qtz73ahnlq-as.a.run.app`), database `pewdiy_uat`, migrations (`pewdiy-uat-migrate-stqff`), seed (`pewdiy-uat-seed-zxhdz`), and reset job (`pewdiy-uat-reset`) provisioned and smoke-tested on 2026-11-22. | Coordinate reset/restart windows with testers during execution. |
 | Product/UAT participants, private account handoff, and session time | Product Team and UAT Team (names/IDs pending in this file) | **PARTIAL** — UAT credentials were delivered privately for the 2026-11-22 session (`20:40–21:44` ICT), and interim partner results were received; formal student names/IDs for both teams remain pending for the final PDF. | Record both teams' student names/IDs in the final PDF and §5 sign-off. |
-| Partner identity, release, cases, safe access/setup, and test window | Partner Product Team (team/individuals not identified) | **BLOCKED** — no partner handoff or case package is recorded. [Part B](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82) | Obtain the exact scope/release, deployed URL/revision, cases, access/setup/cleanup instructions, tester identities, and agreed window. |
-| Instructor/TA escalation if the partner or access is unavailable | UAT Team (sender not identified) | **NOT RECORDED** — no notification or response is documented; partner unavailability itself is not asserted. | If the partner, deployment, access, or replacement tester is unavailable, notify the instructor/TA promptly through the course-approved channel and retain the actual notification and response. |
+| Partner identity, release, cases, safe access/setup, and test window | Partner Product Team (team/individuals not identified) | **BLOCKED:** no partner handoff or case package is recorded. The record does not establish whether contact was attempted or the partner is unresponsive. [Part B](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82) | Obtain the exact scope/release, deployed URL/revision, cases, access/setup/cleanup instructions, tester identities, and agreed window through an authorized course channel. |
+| Instructor/TA escalation if the partner or access is unavailable | UAT Team (sender not identified) | **NOT RECORDED:** no escalation or response is documented; partner unavailability is not asserted. | If the partner, deployment, access, or replacement tester is confirmed unavailable, notify the instructor/TA through the course-approved channel and record the actual date, channel, and response. |
 
 ### F-05 release traceability
 
@@ -273,8 +273,8 @@ Part C covers both directions: findings from our independent UAT of the partner 
 
 | UAT direction | Available results | Triage state |
 |---|---|---|
-| Partner tests PEW-DIY ([#81](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/81)) | Partner interim v4 report executed `UAT-01`–`UAT-08` on `pewdiy-uat` (`pewdiy-uat-00002-bnt` / `pewdiy-uat-00003-8c5`) on 2026-11-22 (`20:40–21:44` ICT), corroborated by live API logs `EV-UAT06-API-01` and `EV-UAT07-API-01` on `pewdiy-uat-00003-8c5`. Formal per-case tester sign-off remains pending. | **IN PROGRESS (Option A proposed)** — Finding 05 proposed/accepted by Product Team as an **Accepted Defect (Known Minor UX Limitation)**; pending UAT Team agreement and final sign-off. |
-| PEW-DIY tests partner product ([#82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) | No partner handoff, cases, release, access, or session is recorded. | **BLOCKED** — no actual finding set to disposition. |
+| Partner tests PEW-DIY ([#81](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/81)) | Partner interim v4 report executed `UAT-01`–`UAT-08` on `pewdiy-uat` (`pewdiy-uat-00002-bnt` / `pewdiy-uat-00003-8c5`) on 2026-11-22 (`20:40–21:44` ICT), corroborated by live API logs `EV-UAT06-API-01` and `EV-UAT07-API-01` on `pewdiy-uat-00003-8c5`. Formal per-case tester sign-off remains pending. | **INCOMPLETE:** Finding 05 was fixed in Sprint 2; partner retest and final sign-off remain unrecorded. |
+| PEW-DIY tests partner product ([#82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) | No partner handoff, cases, release, access, or session is recorded. | **BLOCKED:** no actual finding set to disposition. |
 
 ### Corroborated Live API Evidence on `pewdiy-uat-00003-8c5`
 
@@ -304,7 +304,7 @@ The following redacted server-side checks were executed directly against `https:
 
 | Finding ID | Reporter / Case / Req | Severity & Classification | Summary, Evidence & Disposition | Owner & Status |
 |---|---|---|---|---|
-| **Finding 05** | Partner UAT Team (interim v4 report, `2026-11-22`) / `UAT-05` (`F-05` checkout conflict UX) | **Minor — Accepted Defect (Known Limitation)** | Duplicate/out-of-stock checkout is rejected (`E-ONE` remains `0/1`, no second loan created; partner evidence `E02a–d`), but UI displays `"This request cannot be checked out. Refresh requests and availability."` (`client/src/components/CheckoutRequest.tsx`) instead of explicitly stating insufficient stock. Product Team accepts this as a **Known Minor UX Limitation** for Sprint 1 (deferred for post-Sprint 1 copy improvement) and notified the UAT Team on `2026-11-22`. | Product Team — **Proposed/accepted by Product Team; pending UAT Team agreement** |
+| **Finding 05** | Partner UAT Team (interim v4 report, `2026-11-22`) / `UAT-05` (`F-05` checkout conflict UX) | **Corrected in Sprint 2; partner retest pending** | Sprint 2 changed the checkout UI to distinguish insufficient stock, already checked out, and not approved. Candidate regression command `npm --prefix client test -- src/test/loan.test.tsx src/test/notifications-reports.test.tsx` passed 27 tests across 2 files, including the three distinct conflict-copy cases, on `94a33e0e80bebcdd3680a1c1fe973d2dd49074df`. This is local automated evidence only; it is not an independent partner retest. | Product Team - **Automated regression passed; UAT Team retest/sign-off not recorded** |
 | **UAT-07 UX Note** | Partner UAT Team (interim v4 report, `2026-11-22`) / `UAT-07` (`F-04` request form) | **Minor — Enhancement (deferred)** | Browser range validation blocks `0` and `4` on submit (`E04a–d`) and API rejects `0`/`4`/`999`/forged `borrower_id` (`EV-UAT07-API-01`), while the submit button remains visually enabled. Not a Sprint 1 contract defect; logged as a post-Sprint 1 UX enhancement. | Product Team — **Enhancement (deferred)** |
 
 | Field | Required record |
@@ -340,11 +340,11 @@ Partner notification and response:
 
 For each accepted defect, preserve the complete trace: original finding → RED regression test that fails on the defective version → GREEN fix → relevant regression results → fix branch from `sprint/1-staging` → substantive teammate PR review → passing CI/staging integration → reviewed release to `main` → deployed revision and smoke check → independent retest by the UAT Team.
 
-**Part D status: PENDING UAT TEAM CONFIRMATION.** Finding 05 has been proposed/accepted by the Product Team as a **Known Minor UX Limitation** (Option A), and live server-side API corroboration logs (`EV-UAT06-API-01`, `EV-UAT07-API-01`) on `pewdiy-uat-00003-8c5` have been supplied to the UAT Team. Final defect closure, per-case signed records, and the independent Sprint 1 acceptance decision (`Decision: NOT RECORDED` in §5) remain pending until confirmed by the UAT Team.
+**Part D status: PENDING UAT TEAM CONFIRMATION.** Finding 05 has a corrected implementation and passing local regression coverage on candidate `94a33e0`; the partner retest and UAT Team agreement are not recorded. Existing API corroboration logs (`EV-UAT06-API-01`, `EV-UAT07-API-01`) remain historical evidence from `pewdiy-uat-00003-8c5`, not a retest of the current candidate. Final defect closure, signed per-case records, and the independent Sprint 1 acceptance decision (`Decision: NOT RECORDED` in Sec. 5) remain pending.
 
 | Finding / Issue | RED test, command, SHA, actual output | Fix / GREEN result and regression output | PR review / CI / release | Deployed revision / smoke check | Partner retest case, tester, actual result |
 |---|---|---|---|---|---|
-| **PENDING — populate only for a real accepted defect** | | | | | |
+| Finding 05 | Historical RED output not recorded in this Lab 6 file | Sprint 2 fix in PR #110 (`6a5f5ff`); candidate UI regression command above passed 27 tests across 2 files | Merged Sprint 2; candidate `94a33e0` local tests pass | No current candidate deployment or smoke check claimed | Partner independent retest and UAT Team decision **NOT RECORDED** |
 
 Only after the relevant UAT sessions and Part C triage are complete, if no legitimate product defect is found, do not fabricate one or deliberately break the accepted release. Follow the course requirement: request an instructor/TA-approved controlled exercise on an isolated version/branch, keep it separate from the healthy accepted release, and preserve the same RED/GREEN/review/release/retest chain. Record any unavailable exercise or replacement tester as an unresolved dependency.
 
@@ -352,16 +352,16 @@ Only after the relevant UAT sessions and Part C triage are complete, if no legit
 
 Part B (our team testing the other team's product) needs the partner team's handoff. Record it separately; do not treat our own automated suite as independent partner testing.
 
-**Part B execution status: BLOCKED.** The current Issue #82 and repository handoff records do not identify the partner team or students, provide the partner's Sprint 1 cases or deployed release, or give safe access/setup/cleanup instructions and a test window. No partner-case execution is recorded, and no result or evidence is claimed. The UAT-01–UAT-08 cases in §3 are for PEW-DIY and are not substitutes for partner-provided cases. No instructor/TA notification or response is recorded; Issue #82 requires prompt notification when the partner, deployment, access, or replacement tester is unavailable. Send that notification through the course-approved channel and retain the actual response; this record does not claim it was sent.
+**Part B execution status: BLOCKED.** The current Issue #82 and repository handoff records do not identify the partner team or students, provide the partner's Sprint 1 cases or deployed release, or give safe access/setup/cleanup instructions and a test window. No partner-case execution is recorded, and no result or evidence is claimed. The UAT-01–UAT-08 cases in Sec. 3 are for PEW-DIY and are not substitutes for partner-provided cases. No instructor/TA notification or response is recorded. The record also does not establish that the partner was contacted or unresponsive. If the partner, deployment, access, or replacement tester is confirmed unavailable, use the course-approved escalation channel and retain the actual response; this record does not claim that happened.
 
 | Partner handoff field | Value |
 |---|---|
-| Partner project/team and both participating students/IDs | **BLOCKED — not provided in Issue #82 or the current handoff records** |
-| Partner Sprint 1 scope, release SHA/tag, deployed revision and URL | **BLOCKED — not provided** |
-| Received UAT case package, private account labels, and safe setup/cleanup | **BLOCKED — not received** |
-| Agreed test window and tester assignments | **BLOCKED — not agreed** |
-| Case-by-case actual outcomes, evidence, findings, and partner retest | **NOT RUN — no partner cases or release were provided** |
-| If blocked: notification to instructor/TA and response | **NOT RECORDED — send promptly through the course-approved channel and retain actual evidence** |
+| Partner project/team and both participating students/IDs | **BLOCKED: not provided in Issue #82 or the current handoff records** |
+| Partner Sprint 1 scope, release SHA/tag, deployed revision and URL | **BLOCKED: not provided** |
+| Received UAT case package, private account labels, and safe setup/cleanup | **BLOCKED: not received** |
+| Agreed test window and tester assignments | **BLOCKED: not agreed** |
+| Case-by-case actual outcomes, evidence, findings, and partner retest | **NOT RUN: no partner cases or release were provided** |
+| If blocked: notification to instructor/TA and response | **NOT RECORDED: no escalation is claimed; record only an actual notification and response** |
 
 The independent UAT Team records exactly one final decision for the specific deployed revision:
 

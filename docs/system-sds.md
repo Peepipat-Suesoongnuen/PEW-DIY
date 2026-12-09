@@ -4,11 +4,11 @@
 >
 > **Deliverable:** D1-03 Part C — System-Level SDS | **Issue:** [#3](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/3)
 >
-> **Revision:** 8, 2026-11-28 | **Status:** Deliverable 2 Baseline (`main` `5f82a8e`, Cloud Run `pewdiy-00010-fd6`)
+> **Revision:** 9, 2026-12-10 | **Status:** Deliverable 2 reconciled candidate (`main` `5f82a8e`; staging candidate `94a33e0e80bebcdd3680a1c1fe973d2dd49074df`)
 >
-> **Baseline:** [SRS](srs.md) rev 8 and [Feature Inventory](features.md) rev 3 (original D1 snapshot at `9d3c57b`)
+> **Baseline:** [SRS](srs.md) rev 9 and [Feature Inventory](features.md) rev 4 (original D1 snapshot at `9d3c57b`)
 >
-> **Language:** English (SRS A-07). Sections below document the **Implemented & Verified Sprint 1 + Lab 5 + Sprint 2 + Sprint 3 `F-09` Summary (`5f82a8e`)**, alongside **Remaining Sprint 3 scope (`AC-F09-04` CSV export, `AC-F09-05`/`NFR-07` benchmark)** scheduled for 13 December, while preserving early Deliverable 1 option analyses as **Historical / Superseded** context.
+> **Language:** English (SRS A-07). This SDS distinguishes the deployed `main` baseline (`5f82a8e`) from the verified Sprint 3 candidate (`sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`). F-09 CSV export and the NFR-07 benchmark pass on the candidate but are not yet promoted to `main`. Early Deliverable 1 option analyses remain **Historical / Superseded** context.
 
 ## 1. Sources, Status, and Design Boundaries
 
@@ -24,7 +24,7 @@ The requirements baseline remains in the [SRS](srs.md), feature ownership in the
 
 The PDF files were read from the team's local `D:/Software_Engineering/PEW-DIY/lab-document/` directory; they are not tracked repository files. For the final D1 hand-in, include the complete Part C content in the combined PDF as required by `project_deliverable_1_v1.pdf` §4.1; a repository link alone is insufficient.
 
-**Status vocabulary:** **Confirmed** means supported by the SRS or course documents; **Resolved / Implemented** means team-approved decisions backed by merged Sprint 1, Lab 5, and Sprint 2/3 `F-09` summary implementation (`PR #22`, `PR #33`, `PR #57`/`#79`, `PR #107`–`#120` → `main` `5f82a8e`); **Proposed / Planned** means remaining Sprint 3 items (`AC-F09-04` CSV export, `AC-F09-05`/`NFR-07` benchmark); **Open** means a decision is still required.
+**Status vocabulary:** **Confirmed** means supported by the SRS or course documents; **Resolved / Implemented** means supported by the relevant merged source or identified candidate; **Proposed / Planned** means work not yet implemented; **Open** means a decision is still required. Candidate verification is not a claim of deployment or promotion to `main`.
 
 **Reconciliation:** Historical Issue #1/#3 and revision-1 draft notes described stack, session, and SRS OQ decisions as open. Subsequent revisions resolved `SDS-OQ-01/02/04` (stack, auth, GCP hosting — implemented in Sprint 1/Lab 5), `SRS OQ-02/03/04/06` and `SDS-OQ-03` (ratified in `PR #98` `7e11110` and implemented across Sprint 2 `PR #107`–`#116` → `main` `5f82a8e`). `SRS OQ-01` retains explicit synthetic catalog fixtures (`E-ONE`, `E-MANY`, `E-ZERO`) alongside Custodian-managed catalog items (`F-08`, `FR-09`).
 
@@ -154,7 +154,7 @@ Every writer affecting held units or total quantity (checkout, Sprint 2 return, 
 
 **Date representation (`PR #98` ratified, `5f82a8e` implemented):** store event timestamps as UTC instants; calculate `due_on` as the checkout's calendar date in `Asia/Bangkok` plus seven calendar days in Sprint 1 (`1–14` requested calendar days, default `7`, in Sprint 2 `F-11`). Configure `APP_TIMEZONE=Asia/Bangkok`; an absent zone disables checkout with safe `503`, and an invalid zone fails startup. Overdue is derived in Sprint 2 (`F-07`, `PR #111` → `5f82a8e`) as `returned_at IS NULL AND business_current_date > due_on` (`BR-08`), with equality not overdue. Clients cannot choose the due date.
 
-Sprint 2 (`main` `5f82a8e`) implements return (`F-06`), overdue & persistent in-app notifications (`F-07`), catalog management/search/filter/sort & full loan history (`F-08`), and request approval/bundles/1–14d duration/print slip (`F-11`); Sprint 3 reporting (`F-09` summary + `/reports` + `expired_count`) reads the same persisted catalog/loan data (`AC-F09-04` CSV export & `AC-F09-05`/`NFR-07` benchmark remain planned for 13 Dec). No separate reporting database, scheduled overdue mutation job, financial penalties, or external email/SMS notification service is used.
+Sprint 2 (`main` `5f82a8e`) implements return (`F-06`), overdue and persistent in-app notifications (`F-07`), catalog management/search/filter/sort and full loan history (`F-08`), and request approval/bundles/1–14d duration/print slip (`F-11`). Sprint 3 reporting (`F-09`) reads the same persisted catalog/loan data. The summary and `expired_count` are on `main`; category/date filtering, CSV export, and the NFR-07 benchmark are implemented and verified on candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`. No separate reporting database, scheduled overdue mutation job, financial penalties, or external email/SMS notification service is used.
 
 ## 4. Database Setup, Migrations, and Synthetic Seed
 
@@ -189,7 +189,7 @@ All Sprint 1 and Sprint 2 routes plus Sprint 3 `/reports` (`/login`, `/catalog`,
 | Submitted requests → approve / reject / checkout | Custodian, request/bundle queue, `approve`/`reject` gate (`A-11`), and `checkout` action | `F-04`/`F-05`/`F-11`, Sprint 1–2 (**Implemented `5f82a8e`**) |
 | Loan management / return / overdue | Custodian, all loans (`ACTIVE`, `RETURN_PENDING`, `OVERDUE`, `RETURNED`) and confirm-return controls | `F-06`/`F-07`/`F-08`, Sprint 2 (**Implemented `5f82a8e`**) |
 | Catalog management / notifications | Custodian catalog CRUD (`ACTIVE`/`RETIRED`, `image_url`, `120/60/1,000` char limits); persistent in-app notification bell | `F-07`/`F-08`, Sprint 2 (**Implemented `5f82a8e`**) |
-| Inventory reports (`/reports`) | Custodian, live inventory/loan/overdue/`expired_count` cards and tables (`AC-F09-01..03`); CSV export (`AC-F09-04`) planned for 13 Dec | `F-09`, Sprint 3 (**Summary Implemented `5f82a8e`; CSV Planned**) |
+| Inventory reports (`/reports`) | Custodian, live inventory/loan/overdue/`expired_count` cards and tables; candidate adds category/date filters and CSV export | `F-09`, Sprint 3 (summary on `main`; `AC-F09-04` verified on candidate `94a33e0`) |
 
 Provide visible navigation appropriate to the current server-returned role and an accessible logout action.
 
@@ -204,9 +204,16 @@ Provide visible navigation appropriate to the current server-returned role and a
 
 ## 6. API Conventions and Role/Record Access
 
-### 6.1 API Conventions (Implemented on `main` `5f82a8e`)
+### 6.1 API Conventions (main baseline and verified candidate)
 
-All endpoints use `/api/*`, JSON request/response bodies, and resource-oriented routes (`/api/auth/*`, `/api/equipment/*`, `/api/requests/*`, `/api/request-bundles/*`, `/api/loans/*`, `/api/loan-bundles/*`, `/api/notifications/*`, `/api/reports/summary`). Exact paths, payloads, and test IDs live in `docs/sprints/sprint-1/`, `docs/sprints/sprint-2/`, and `docs/sprints/sprint-3/`.
+API routes use `/api/*` and resource-oriented paths (`/api/auth/*`, `/api/equipment/*`, `/api/requests/*`, `/api/request-bundles/*`, `/api/loans/*`, `/api/loan-bundles/*`, `/api/notifications/*`, and `/api/reports/*`). Exact paths, payloads, and test IDs live in `docs/sprints/sprint-1/`, `docs/sprints/sprint-2/`, and `docs/sprints/sprint-3/`.
+
+| Method | Endpoint | Access | Query parameters | Success response |
+|---|---|---|---|---|
+| `GET` | `/api/reports/summary` | Custodian only | Optional `category`, `from`, `to` | JSON summary |
+| `GET` | `/api/reports/export` | Custodian only | Optional `category`, `from`, `to` | `text/csv; charset=utf-8` attachment |
+
+`category` is a trimmed, case-insensitive exact match. `from` and `to` are valid inclusive `YYYY-MM-DD` dates in `Asia/Bangkok`; an inverted range is rejected. Anonymous callers receive `401`; Borrowers receive `403`. Export responses include a timezone-aware business-date filename and `Cache-Control: no-store`. The detailed filter and CSV contract is in [F-09](sprints/sprint-3/f-09-inventory-reporting.md).
 
 Success returns a documented `data` object/list (or an explicitly documented empty response). Errors use a consistent safe envelope, for example:
 
@@ -234,7 +241,7 @@ Validate allow-listed fields and supported content types; do not bind incoming J
 
 ### 6.2 Role × Operation × Record-Scope Matrix
 
-**Confirmed role/ownership basis:** FR-04/05, BR-04/05/06. **Implemented (`5f82a8e`) Sprint 1 (`S1`), Sprint 2 (`S2`), and Sprint 3 `F-09` summary (`S3`) access matrix:** `Denied` means a backend denial (`401`/`403`) enforced by server middleware/services even when the caller constructs an API request manually. All listed `S1`, `S2`, and `GET /api/reports/summary` (`S3`) operations are active on `5f82a8e` (with `AC-F09-04` CSV export planned for 13 Dec).
+**Confirmed role/ownership basis:** FR-04/05, BR-04/05/06. The matrix distinguishes the deployed `main` baseline from the verified Sprint 3 candidate. `Denied` means a backend denial (`401`/`403`) enforced by server middleware/services even when the caller constructs an API request manually. F-09 export is verified on `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`, not yet on deployed `main`.
 
 | Operation | Unauthenticated | Borrower | Custodian | Feature / sprint |
 |---|---|---|---|---|
@@ -250,7 +257,8 @@ Validate allow-listed fields and supported content types; do not bind incoming J
 | Create/edit/retire equipment or adjust quantity | Denied | Denied | Room catalog; preserve existing held units (`new_total >= held`) and history | `F-08` / S2 (**Implemented `5f82a8e`**) |
 | Search/filter/sort catalog | Denied | Catalog scope (`ACTIVE` only) | Catalog scope (`ACTIVE`/`RETIRED`/`ALL`) | `F-08` / S2 (**Implemented `5f82a8e`**) |
 | Overdue list & in-app notifications | Denied | Own notifications read/clear only; `/loans?scope=overdue` denied (`403`) | Room overdue active loans + own notifications | `F-07` / S2 (**Implemented `5f82a8e`**) |
-| Inventory reports | Denied | Denied | Room inventory/loan/expired summaries (`GET /api/reports/summary`); CSV export (`AC-F09-04`) planned 13 Dec | `F-09` / S3 (**Summary Implemented `5f82a8e`; CSV Planned**) |
+| Read inventory report summary | Denied | Denied | Room inventory/loan/expired summaries (`GET /api/reports/summary`) | `F-09` / S3 (implemented on `main` `5f82a8e`) |
+| Export inventory report | Denied (`401`) | Denied (`403`) | `GET /api/reports/export`; filtered CSV attachment (`text/csv; charset=utf-8`) | `F-09` / S3 (verified on candidate `94a33e0`; promotion pending) |
 
 Borrower list queries always include the authenticated owner predicate. Detail/action lookups check ownership through BorrowingRequest (Loan → Request → Borrower), independent of URL/body IDs. A Borrower requesting another Borrower's ID receives 403 without the row. The exact denial envelope must be uniform and must not disclose names, request contents or loan contents. Never trust a UI-supplied role, `borrower_id`, or a guessed record identifier. The single-room staff scope follows SRS A-08 as a working assumption, not a multi-room authorization design.
 
@@ -330,7 +338,7 @@ Cloud Run's writable container filesystem is ephemeral, so all durable state liv
 | AD-C-07 — Resolved & Implemented | Exact stack and authentication strategy | Node.js 24/TypeScript/Express 5/PostgreSQL 17/React 19 + Argon2id + DB-backed `HttpOnly` session cookie + trusted-origin anti-CSRF (`PR #22` & `PR #33`) |
 | AD-C-08 — Resolved & Implemented (Lab 5 & S2) | Durable PostgreSQL store separate from container lifecycle | Verified locally (`restart-e2e.test.ts`) and on GCP Cloud Run + Cloud SQL (`pewdiy-pg`, `pewdiy-00010-fd6`, `docs/labs/lab-05/deployment.md`) |
 
-Sprint 1, Sprint 2, and initial Sprint 3 (`F-09` summary) verification checks below are **implemented and passing** in `server/tests/`, `client/src/test/`, and `e2e/` (`5f82a8e`); remaining Sprint 3 items (`AC-F09-04` CSV export, `AC-F09-05`/`NFR-07` benchmark) remain **Planned** for 13 December. [Part B traceability](traceability.md) remains authoritative for requirement-to-sprint allocation.
+Sprint 1, Sprint 2, and the initial Sprint 3 (`F-09` summary) are implemented on `main` `5f82a8e`. `AC-F09-04` API/UI checks and `AC-F09-05`/`NFR-07` benchmark pass on candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`; they are not yet on `main`. [Part B traceability](traceability.md) remains authoritative for requirement-to-sprint allocation and exact test evidence.
 
 | Design concern / basis | Verification scope & evidence (`5f82a8e` Implemented; S3 Remainder Planned) |
 |---|---|
@@ -339,7 +347,7 @@ Sprint 1, Sprint 2, and initial Sprint 3 (`F-09` summary) verification checks be
 | Checkout — FR-14–FR-16, BR-02/03/07 | **Implemented (S1 & S2):** `APPROVED` gate (`409 NOT_APPROVED`); unavailable/repeated checkout denial; `1–14` calendar-day duration; competing attempts yield at most one loan |
 | Persistence/atomicity — BR-11, NFR-04/05/06 | **Implemented (S1, Lab 5, S2):** Real DB concurrency (`N=50`); rollback on failure; checkout & return atomicity (`F-06`); restart + Cloud SQL redeploy read-back (`pewdiy-00010-fd6`) |
 | Reproducibility/automation — NFR-08/09 (F-10) | **Implemented (S1 & S2):** Fresh setup from README within 15-minute target; migrations/seed repeat; CI (`ci-docker.yml` `45870992387`) + verification suites |
-| Sprint 3 reporting & benchmark — FR-20, NFR-07 | **Partial (`5f82a8e`):** `GET /api/reports/summary` + `/reports` + `expired_count` implemented & verified (`PR #112`/`#120`); `AC-F09-04` CSV export & `AC-F09-05` (`NFR-07` 100-item benchmark) **Planned for 13 Dec** |
+| Sprint 3 reporting & benchmark: FR-20, NFR-07 | **Candidate verified:** summary is on `main` `5f82a8e`; filter/CSV tests pass and NFR-07 p95 is `7.77 ms` / `9.16 ms` on candidate `94a33e0`; promotion and external partner UAT remain pending |
 
 F-10 (Sprint 1 Integration and Verification, named system responsibility per [Part B](features.md)) coordinates the Sprint 1 checks above; the [traceability matrix](traceability.md) remains authoritative for requirement-to-feature-to-sprint allocation.
 
@@ -364,9 +372,9 @@ Existing SRS questions retain their original IDs; this SDS does not resolve or r
 | AC-C-03 — server role/record matrix | §6.2 | **Resolved & implemented** (Sprint 1 + Sprint 2/3 `F-09` RBAC enforced server-side on `5f82a8e`) |
 | AC-C-04 — credentials and full auth lifecycle | §7 | **Resolved & implemented** (Argon2id + DB-backed `HttpOnly` sessions + anti-CSRF, `5f82a8e`) |
 | AC-C-05 — env/secrets/DB/Docker/durable deployment design | §8 | **Resolved & implemented** (`pewdiy-00010-fd6`, `docs/labs/lab-05/deployment.md`) |
-| AC-C-06 — SRS consistency and no invented resolutions | §1, §3.4, §9–§10; stable IDs throughout | Reconciled against `docs/srs.md` rev 8 (`AC-F09-04`/`05` explicitly planned for 13 Dec) |
+| AC-C-06: SRS consistency and no invented resolutions | Sec. 1, Sec. 3.4, Sec. 9-10; stable IDs throughout | Reconciled against `docs/srs.md` rev 9; F-09 candidate results and remaining release/UAT gates are distinguished |
 
-Notes above reflect the **Implemented Sprint 1 + Sprint 2 + `F-09` summary baseline (`5f82a8e`)** while keeping remaining Sprint 3 items (`AC-F09-04` CSV export, `AC-F09-05`/`NFR-07` benchmark) scheduled for 13 December.
+This specification keeps the deployed `main` baseline (`5f82a8e`) distinct from candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`. F-09 filter/CSV and benchmark checks pass on the candidate; deployment, promotion, and external Lab 6 partner UAT are not claimed.
 
 ## 11. Revision History
 
@@ -380,3 +388,4 @@ Notes above reflect the **Implemented Sprint 1 + Sprint 2 + `F-09` summary basel
 | 6 — 2026-11-07 | Recorded the explicit Asia/Bangkok calendar decision for #12 and fail-closed configuration; no return/overdue scope added | User implementation-session confirmation; F-05 tests/evidence |
 | 7 — 2026-11-23 | Reconciled Sprint 2 architecture decisions: resolved `SDS-OQ-04` (GCP Cloud Run + Cloud SQL deployed in Lab 5), added `request_bundles`, `approval_status`, `1–14` day duration, `return_requested_at`, `image_url`/`catalog_status`, `notifications`, and `F-09` reporting endpoint (`GET /api/reports/summary`) | `docs/srs.md` rev 6; `docs/labs/lab-05/deployment.md`; Sprint 2 plan approval |
 | 8 — 2026-11-28 | Reconciled Deliverable 2 implemented architecture on `main` (`5f82a8e`, Cloud Run `pewdiy-00010-fd6`): Sprint 2 `MIGRATION_004_SPRINT2_SQL` (`request_bundles`, `borrowing_requests.expires_at`, `notifications`, `loans` return-notice columns, `equipment` `120/60/1,000` char limits), `REQUEST_EXPIRED`/`REQUEST_LIMIT_EXCEEDED` error codes, `ARCH-01 Phase P4` completion, and `F-09` `GET /api/reports/summary` (incl. `expired_count`); kept `AC-F09-04`/`05` planned for 13 Dec | `docs/srs.md` rev 8; `PR #107`–`#120`; `5f82a8e` |
+| 9 - 2026-12-10 | Added the F-09 export endpoint and Custodian RBAC contract; reconciled CSV/filter and NFR-07 results on candidate `94a33e0` without claiming promotion or deployment | Candidate regression and benchmark evidence; `docs/srs.md` rev 9 |

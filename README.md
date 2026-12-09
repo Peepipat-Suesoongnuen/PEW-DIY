@@ -138,7 +138,7 @@ F-01 through F-05 and F-10 were integrated into `sprint/1-staging` together with
 >
 > **Automated test suites in repository:** `20` server test files (`server/tests/*.test.ts`), `9` client test files (`client/src/test/*.test.ts*`), and `8` Playwright E2E spec files (`e2e/specs/*.spec.ts`).
 >
-> **Remaining Sprint 3 scope (scheduled by 13 Dec 2026):** `AC-F09-04` (category/date filter + CSV export), `AC-F09-05` / `NFR-07` formal 100-item performance benchmark, and Lab 6 Partner UAT Part B ([Issue #82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)).
+> **Sprint 3 release status (2026-12-10):** F-09 category/date filters and CSV export (`AC-F09-04`) and the 100-item `NFR-07` benchmark (`AC-F09-05`) pass on candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`. These changes are not promoted to `main` or deployed. Lab 6 Partner UAT Part B ([Issue #82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) remains blocked; no partner retest or escalation is recorded.
 
 - **Sprint 1 Core (`F-01`–`F-05`, `F-10`, migrations `001`–`003`):** Cookie-session auth, server-side `BORROWER`/`CUSTODIAN` RBAC, read-only catalog & availability, single-item borrowing requests, and atomic checkout.
 - **Catalog CRUD, Limits & Search/Filter/Sort (`F-08`, Slices `#102`, `#115`):** `POST /api/equipment`, `PATCH /api/equipment/:id` (`409 HELD_QUANTITY_CONFLICT`), `image_url`, `catalog_status` (`ACTIVE`/`RETIRED`), field length bounds (`name` ≤ 120, `category` ≤ 60, `description` ≤ 1,000 chars), and `q`/`category`/`availability`/`status`/`sort` query filters.
@@ -148,3 +148,16 @@ F-01 through F-05 and F-10 were integrated into `sprint/1-staging` together with
 - **Overdue, Notifications & Reports (`F-07`, `F-09`, Slices `#105`, `#106`, `PR #120`):** Derived overdue status (`scope=overdue|history|all`), persistent notifications (`GET/DELETE /api/notifications`, `POST /api/notifications/:id/read`), Custodian `GET /api/reports/summary` (`/reports`, including `expired_count`), Migration `004`, and `ARCH-01 Phase P4` legacy `.html` retirement.
 
 Tests require a dedicated `TEST_DATABASE_URL`. Apply checked-in migrations before test discovery (`npm run migrate:test`). See [Sprint 2 Engineering Contracts](docs/sprints/sprint-2/README.md) and [Sprint 2 Verification Matrix](docs/sprints/sprint-2/verification-matrix.md).
+
+### Sprint 3 candidate verification
+
+The staging candidate adds Custodian-only `GET /api/reports/export` with the same optional `category`, `from`, and `to` filters as the summary endpoint. A successful export is `text/csv; charset=utf-8`; see [F-09 contract](docs/sprints/sprint-3/f-09-inventory-reporting.md). On candidate `94a33e0e80bebcdd3680a1c1fe973d2dd49074df`, targeted server checks passed (3 files, 17 tests), targeted client report/Finding 05 checks passed (2 files, 27 tests), all server/client test suites passed, and both application builds and client typecheck passed. These are local results, not a GitHub Actions run or deployment.
+
+The NFR-07 benchmark uses a disposable database supplied through `TEST_DATABASE_URL`; do not point it at development, shared, or production data. To reproduce it on a safe local test database:
+
+```powershell
+# Set TEST_DATABASE_URL to an isolated disposable PostgreSQL database for this process.
+npm run benchmark:nfr07
+```
+
+Candidate results: `GET /api/equipment` p95 `7.77 ms`; `GET /api/reports/summary` p95 `9.16 ms` against the `2000 ms` target. Full environment, method, and output are in [NFR-07 benchmark evidence](docs/sprints/sprint-3/nfr07-benchmark-evidence.md). The current deployed release remains the `main` release above. Follow the [Lab 5 deployment guide](docs/labs/lab-05/deployment.md) for the approved Cloud Run release and deployment process; this candidate has not been deployed.

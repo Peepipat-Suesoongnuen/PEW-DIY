@@ -2,16 +2,17 @@
 
 > **Project:** PEW-DIY — D.I.Y. Room Equipment Borrowing System
 > **Deliverable:** D1-02 Part B / Deliverable 2 Part D — Updated Requirements & Test Traceability | **Issue:** [D1-02]
-> **Status:** Deliverable 2 Baseline (rev 5 — 2026-12-09) | **Language:** English (team decision A-07)
-> **Sources of truth:** `docs/srs.md` (rev 8) · `docs/features.md` (rev 3, companion)
-> **Reference:** `project_deliverable_2_v1.pdf` §3.4 — `Requirement → Feature/Responsibility → Sprint → AC or NFR Verification → Planned Test → Actual File/Test or Measurement → Result & Version`
+> **Status:** Deliverable 2 reconciled candidate (rev 6 - 2026-12-10) | **Language:** English (team decision A-07)
+> **Sources of truth:** `docs/srs.md` (rev 9) · `docs/features.md` (rev 4, companion)
+> **Reference:** `project_deliverable_2_v1.pdf` Sec. 3.4 - `Requirement → Feature/Responsibility → Sprint → AC or NFR Verification → Planned Test → Actual File/Test or Measurement → Result & Version`
 
 ---
 
 ## 1. How to Read This Matrix
 
 - **Assessed Release Version:** `main` commit `5f82a8e0bdd52fa85b3e488c96bdafbdc9a6f3cc` (`PR #119`, deployed Cloud Run `pewdiy-00010-fd6`; Sprint 1 continuity anchor: `d079bc6` / `b03c904`).
-- **Verification Discipline (§3.4):** Results are tied to the exact revision. The assessed release baseline is `main` at `5f82a8e`; candidate-branch verification is labeled separately and is not represented as promoted to `main`. Unimplemented or unexecuted items on the assessed baseline and external gates (Lab 6 Part B `#82`) remain explicitly **`PLANNED — NOT EXECUTED`** or **`BLOCKED`** — never `"Done"`.
+- **Verified Staging Candidate:** `sprint/3-staging` commit `94a33e0e80bebcdd3680a1c1fe973d2dd49074df`. Candidate verification is separate from the assessed `main` release and is not represented as deployed or promoted.
+- **Verification Discipline (Sec. 3.4):** Results are tied to the exact revision. Unimplemented or unexecuted items on `main` and external gates (Lab 6 Part B `#82`) remain explicitly **`PLANNED - NOT EXECUTED`** or **`BLOCKED`**; candidate results are identified separately.
 
 ---
 
@@ -38,7 +39,7 @@
 | FR-17 Borrower requests return; Custodian confirms return → restore stock | F-06 | Sprint 2 | `AC-F06-01..06` | `TEST-F06-01..06` | `server/tests/sprint2-integration.test.ts`, `client/src/test/loan.test.tsx`, `e2e/specs/sprint2-journey.spec.ts` | **Passed** (`5f82a8e`) |
 | FR-18 Custodian views all room loans (active, return-pending, overdue, history) | F-08 | Sprint 2 | `AC-F08-05..06` | `TEST-F08-05..06` | `server/tests/sprint2-integration.test.ts`, `client/src/test/loan.test.tsx`, `e2e/specs/sprint2-journey.spec.ts` | **Passed** (`5f82a8e`) |
 | FR-19 Overdue computation, overdue list, & dismissible/clearable alerts | F-07 | Sprint 2 | `AC-F07-01..05` | `TEST-F07-01..05` | `server/tests/sprint2-rules.test.ts`, `server/tests/sprint2-integration.test.ts`, `client/src/test/notifications-reports.test.tsx` | **Passed** (`5f82a8e`) |
-| FR-20 Inventory reports/summaries (`Summary` + `/reports` + `expired_count` vs CSV export) | F-09 | Sprint 3 | `AC-F09-01..03` (done); `AC-F09-04` (implementation) | `TEST-F09-01..03`; `TEST-F09-04` | `server/tests/reporting-export.test.ts`, `server/src/services/reporting.ts`, `server/src/routes/report-routes.ts`, `client/src/pages/ReportsPage.tsx` | **In Progress on `sprint/3-staging`**: `AC-F09-01..03` passed historically; `AC-F09-04` implementation and route/UAT verification remain pending |
+| FR-20 Inventory reports/summaries, category/date filters, CSV export | F-09 | Sprint 3 | `AC-F09-01..05` | `TEST-F09-01..05` | `server/tests/sprint2-integration.test.ts`, `server/tests/reporting-export.test.ts`, `server/tests/reporting-filter.test.ts`, `client/src/test/notifications-reports.test.tsx`, `scripts/benchmark-nfr07.mjs` | `AC-F09-01..03` passed on `main@5f82a8e`; `AC-F09-04` and `AC-F09-05` passed on candidate `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`; promotion pending |
 | FR-21 Borrower borrow/return history | F-08 | Sprint 2 | `AC-F08-05` | `TEST-F08-05` | `server/tests/sprint2-integration.test.ts`, `client/src/test/loan.test.tsx` | **Passed** (`5f82a8e`) |
 
 ---
@@ -73,7 +74,7 @@
 | NFR-04 Persistence & durability (restart or redeployment; 0 data loss) | F-10, F-02..F-06 | Sprint 1 / Lab 5 / 2 | `AC-F10-03`, `Lab 5 C-05` | `TEST-F10-03` | `server/tests/restart-e2e.test.ts`, Cloud Run + Cloud SQL `pewdiy-pg` (`pewdiy-00010-fd6`) | **Passed** (`5f82a8e`) |
 | NFR-05 Concurrency safety (0 oversold states) | F-05, F-03 | Sprint 1 | `AC-F05-03..04` | `TEST-F05-03..04` | `server/tests/loan.test.ts`, `server/tests/sprint1-integration.test.ts` | **Passed** (`5f82a8e`) |
 | NFR-06 Transaction atomicity (checkout S1 / return S2; 0 partial updates) | F-05, F-06 | Sprint 1 / 2 | `AC-F05-05`, `AC-F06-05` | `TEST-F05-05`, `TEST-F06-05` | `server/tests/loan.test.ts`, `server/tests/sprint2-integration.test.ts` | **Passed** (`5f82a8e`) |
-| NFR-07 Performance baseline (catalog/report ≤ 100 items, p95 ≤ 2 s) | F-02, F-09 | Sprint 3 | `AC-F09-05` | `TEST-F09-05` | `scripts/benchmark-nfr07.mjs`, `npm run benchmark:nfr07`, [benchmark evidence](sprints/sprint-3/nfr07-benchmark-evidence.md) | **Passed on candidate** `perf/s3-nfr07-latency-benchmark` (not yet promoted to assessed `main`); p95 `7.47 ms` / `7.51 ms` |
+| NFR-07 Performance baseline (catalog/report ≤ 100 items, p95 ≤ 2 s) | F-02, F-09 | Sprint 3 | `AC-F09-05` | `TEST-F09-05` | `scripts/benchmark-nfr07.mjs`, `npm run benchmark:nfr07`, [benchmark evidence](sprints/sprint-3/nfr07-benchmark-evidence.md) | **PASS on candidate** `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`; equipment p95 `7.77 ms`, report-summary p95 `9.16 ms`, both below `2000 ms`; not promoted to `main` |
 | NFR-08 Reproducible setup (≤ 15 min via README) | F-10 | Sprint 1 | `AC-F10-04` | `TEST-F10-04` | `docs/verification/sprint-1/run/setup.json`, `README.md`, `docker-compose.yml` | **Passed** (S1 baseline; Lab 5 C-03 Docker verified in CI `45870992387`) |
 | NFR-09 Test automation (non-zero exit on failure) | F-10 | Sprint 1 / 2 | `CI & Docker Build` | `npm run test:ci` | `.github/workflows/ci-docker.yml`, `CI & Docker Build` run `45870992387` (`5f82a8e`) | **Passed** (`5f82a8e`) |
 
@@ -83,11 +84,11 @@
 
 | Set | Total | Mapped | Implemented & Verified | Uncovered / Remaining Gap |
 |---|---:|---:|---:|---|
-| FR | 21 | 21 | 20 full + 1 partial (`FR-20`) | `FR-20` `AC-F09-04` (category/date filter + CSV export) is **IN PROGRESS** |
+| FR | 21 | 21 | 20 verified on `main`; FR-20 complete on the verified staging candidate | No functional-implementation gap on candidate; release promotion remains pending |
 | BR | 13 | 13 | 13 | None |
-| NFR | 9 | 9 | 8 on assessed `main`; `NFR-07` passed on candidate | Candidate benchmark passes; promotion to assessed `main` pending |
-| External / Lab 6 Gate | — | — | Part A interim done; Finding 05 & UAT-07 fixed in S2 | Lab 6 Part B ([Issue #82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) remains **BLOCKED** (partner handoff missing); Partner retest of Finding 05 pending |
+| NFR | 9 | 9 | 8 on assessed `main`; NFR-07 passed on candidate | Candidate benchmark passes; promotion to assessed `main` pending |
+| External / Lab 6 Gate | - | - | Finding 05 and UAT-07 fixes have local regression coverage; partner UAT is separate | Lab 6 Part B ([Issue #82](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/82)) remains **BLOCKED** because partner handoff/evidence is absent; the GitHub issue is currently closed; no partner retest or escalation is recorded |
 
 ---
 
-*Document history: rev 1–2 created in Deliverable 1. Rev 3 (2026-11-23) aligned Sprint 2/3 rows with SRS rev 6. Rev 4 (2026-11-28, Deliverable 2 Part D): expanded to full 7-column `Requirement → Feature → Sprint → AC/NFR → Planned Test → Actual File/Measurement → Result & Version` matrix against `main` `5f82a8e`, and explicitly disclosed `AC-F09-04`, `AC-F09-05`/`NFR-07`, and Lab 6 Part B `#82` gaps. Rev 5 (2026-12-09): recorded candidate-branch NFR-07 benchmark evidence while retaining the `main` assessment baseline.*
+*Document history: rev 1–2 created in Deliverable 1. Rev 3 (2026-11-23) aligned Sprint 2/3 rows with SRS rev 6. Rev 4 (2026-11-28, Deliverable 2 Part D): expanded the traceability matrix against `main` `5f82a8e`. Rev 5 (2026-12-09): recorded candidate-branch NFR-07 benchmark evidence while retaining the `main` assessment baseline. Rev 6 (2026-12-10): recorded F-09 API/UI verification and benchmark results on staging candidate `94a33e0`, and reconciled Lab 6's closed GitHub state separately from its blocked acceptance evidence.*
