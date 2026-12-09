@@ -392,4 +392,67 @@ describe("Sprint 3 F-09 ReportsPage (TEST-F09-02/03)", () => {
     expect(to).toHaveValue("");
     expect(screen.getByRole("link", { name: "Export CSV" })).toHaveAttribute("href", "/api/reports/export");
   });
+
+  it("preserves the applied filters when retrying the report (AC-F09-04)", async () => {
+    const filteredPath = "/api/reports/summary?category=Electronics&from=2026-11-01&to=2026-11-30";
+    const report = {
+      generated_at: "2026-11-26T10:00:00Z",
+      business_date: "2026-11-26",
+      inventory: {
+        total_items: 1,
+        active_items: 1,
+        retired_items: 0,
+        total_units: 4,
+        held_units: 0,
+        available_units: 4,
+        unavailable_active_items: 0,
+      },
+      requests: { pending_count: 0, approved_count: 0, rejected_count: 0, cancelled_count: 0, checked_out_count: 0, expired_count: 0 },
+      loans: { active_count: 0, return_pending_count: 0, returned_count: 0, overdue_count: 0 },
+      items: [],
+      overdue_loans: [],
+      categories: ["Electronics"],
+      filters: {},
+    };
+    let filteredRequestCount = 0;
+    const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+      const path = String(input);
+      if (path === "/api/auth/me") {
+        return response(200, { data: { user: { id: "c1", username: "Staff", role: "CUSTODIAN" } } });
+      }
+      if (path === "/api/reports/summary") return response(200, { data: report });
+      if (path === filteredPath) {
+        filteredRequestCount += 1;
+        if (filteredRequestCount === 1) return response(500, { error: { code: "INTERNAL_ERROR", message: "Temporary failure" } });
+        return response(200, { data: report });
+      }
+      throw new Error(`Unexpected fetch: ${path}`);
+    });
+    vi.stubGlobal("fetch", fetcher);
+
+    render(
+      <MemoryRouter initialEntries={["/reports"]}>
+        <SessionProvider>
+          <Routes>
+            <Route path="/reports" element={<ReportsPage />} />
+          </Routes>
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+
+    await screen.findByRole("link", { name: "Export CSV" });
+    fireEvent.change(screen.getByLabelText("Category"), { target: { value: "Electronics" } });
+    fireEvent.change(screen.getByLabelText("From"), { target: { value: "2026-11-01" } });
+    fireEvent.change(screen.getByLabelText("To"), { target: { value: "2026-11-30" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+
+    expect(await screen.findByText("Could not load inventory report right now.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+
+    await waitFor(() => expect(filteredRequestCount).toBe(2));
+    expect(screen.getByRole("link", { name: "Export CSV" })).toHaveAttribute(
+      "href",
+      "/api/reports/export?category=Electronics&from=2026-11-01&to=2026-11-30",
+    );
+  });
 });
