@@ -38,6 +38,17 @@ Public schema row counts: unchanged (0 tables)
 RESULT PASS
 ```
 
+## Clean-Clone Configuration Regression Check
+
+On 2026-12-09, the benchmark was also run from an empty working directory without a `.env` file. Only `TEST_DATABASE_URL` was set; `DATABASE_URL`, `PORT`, `APP_ORIGIN`, `SESSION_COOKIE_NAME`, `SESSION_IDLE_MINUTES`, and `SESSION_ABSOLUTE_MINUTES` were unset. The benchmark-scoped HTTP defaults allowed the authenticated probes to pass:
+
+| Endpoint | p95 | Target |
+|---|---:|---:|
+| `GET /api/equipment` | 9.37 ms | 2,000 ms |
+| `GET /api/reports/summary` | 8.41 ms | 2,000 ms |
+
+Temporary schema cleanup passed and public-schema row counts were unchanged (0 tables).
+
 ## Regression Suite
 
 `npm run test` also passed against a disposable local PostgreSQL cluster:

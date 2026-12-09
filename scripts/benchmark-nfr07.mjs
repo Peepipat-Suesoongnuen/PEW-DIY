@@ -178,7 +178,7 @@ const cleanupErrors = [];
 try {
   admin = await adminPool.connect();
   publicCountsBefore = await publicRowCounts(admin);
-  await admin.query(`CREATE SCHEMA "${schema}"`);
+  await admin.query(`CREATE SCHEMA ${quoteIdentifier(schema)}`);
 
   benchmarkPool = new pg.Pool({
     connectionString: databaseUrl,
@@ -202,6 +202,9 @@ try {
   postgresVersion = version.rows[0].version;
 
   const config = loadConfig({
+    PORT: "3000",
+    APP_ORIGIN: "http://127.0.0.1",
+    SESSION_COOKIE_NAME: "pewdiy_bench_sid",
     ...process.env,
     DATABASE_URL: databaseUrl,
     SESSION_IDLE_MINUTES: "60",
@@ -271,12 +274,12 @@ try {
   }
   if (admin) {
     try {
-      await admin.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);
+      await admin.query(`DROP SCHEMA IF EXISTS ${quoteIdentifier(schema)} CASCADE`);
       const verified = await admin.query("SELECT to_regnamespace($1) AS schema", [schema]);
       if (verified.rows[0]?.schema !== null) throw new Error("Temporary benchmark schema cleanup verification failed");
 
       const publicCountsAfter = await publicRowCounts(admin);
-      if (JSON.stringify(publicCountsBefore) !== JSON.stringify(publicCountsAfter)) {
+      if (publicCountsBefore && JSON.stringify(publicCountsBefore) !== JSON.stringify(publicCountsAfter)) {
         throw new Error("Public schema row counts changed during the benchmark");
       }
     } catch (error) {

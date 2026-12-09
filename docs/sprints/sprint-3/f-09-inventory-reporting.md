@@ -92,4 +92,5 @@ Rows are filtered `INVENTORY` records followed by filtered `OVERDUE_LOAN` record
 - `AC-F09-05` / `TEST-F09-05` passed on the benchmark branch using an isolated local PostgreSQL 18.4 cluster: equipment p95 `7.47 ms`, report-summary p95 `7.51 ms`; temporary schema cleanup and unchanged `public` row counts were verified. See [NFR-07 benchmark evidence](nfr07-benchmark-evidence.md).
 - **Rev 1–2 (2026-11-23):** Initial Sprint 3 contract created during Sprint 2 per `project_deliverable_2_v1.pdf` §3.3; status marked Contracted/Planned pending Issues #99/#100.
 - **Rev 3 (2026-11-28):** Updated status to reflect implemented & verified `AC-F09-01..03` (`#106`/`PR #112` `9e8a5e3` + `PR #120` `7dbf137` → `main` `5f82a8e`) while keeping `AC-F09-04` and `AC-F09-05` explicitly `Planned — Not Executed`.
+- **Rev 4 (2026-12-09):** Recorded the `AC-F09-04` CSV/filter implementation integrated on `sprint/3-staging` via PR #129; route/UAT verification remained in progress.
 - **Rev 5 (2026-12-09):** Recorded the isolated-schema `AC-F09-05` benchmark run, its timing results, and cleanup/public-schema checks.
