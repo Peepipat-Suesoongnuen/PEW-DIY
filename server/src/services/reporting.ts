@@ -160,12 +160,12 @@ export class ReportingService {
         reqConditions.push(`LOWER(BTRIM(e.category)) = LOWER(BTRIM($${reqParams.length}))`);
       }
       if (filter.from) {
-        reqParams.push(filter.from);
-        reqConditions.push(`(r.created_at AT TIME ZONE 'Asia/Bangkok')::date >= $${reqParams.length}::date`);
+        reqParams.push(tz, filter.from);
+        reqConditions.push(`(r.created_at AT TIME ZONE $${reqParams.length - 1})::date >= $${reqParams.length}::date`);
       }
       if (filter.to) {
-        reqParams.push(filter.to);
-        reqConditions.push(`(r.created_at AT TIME ZONE 'Asia/Bangkok')::date <= $${reqParams.length}::date`);
+        reqParams.push(tz, filter.to);
+        reqConditions.push(`(r.created_at AT TIME ZONE $${reqParams.length - 1})::date <= $${reqParams.length}::date`);
       }
       const reqRows = await client.query(
         `SELECT r.approval_status, r.expires_at, EXISTS (SELECT 1 FROM loans l WHERE l.request_id = r.id) AS fulfilled
@@ -199,12 +199,12 @@ export class ReportingService {
         loanConditions.push(`LOWER(BTRIM(e.category)) = LOWER(BTRIM($${loanParams.length}))`);
       }
       if (filter.from) {
-        loanParams.push(filter.from);
-        loanConditions.push(`(l.checkout_at AT TIME ZONE 'Asia/Bangkok')::date >= $${loanParams.length}::date`);
+        loanParams.push(tz, filter.from);
+        loanConditions.push(`(l.checkout_at AT TIME ZONE $${loanParams.length - 1})::date >= $${loanParams.length}::date`);
       }
       if (filter.to) {
-        loanParams.push(filter.to);
-        loanConditions.push(`(l.checkout_at AT TIME ZONE 'Asia/Bangkok')::date <= $${loanParams.length}::date`);
+        loanParams.push(tz, filter.to);
+        loanConditions.push(`(l.checkout_at AT TIME ZONE $${loanParams.length - 1})::date <= $${loanParams.length}::date`);
       }
       const loanRows = await client.query(
         `SELECT l.id, r.equipment_id, e.name AS equipment_name, u.username AS borrower_username,
@@ -279,11 +279,6 @@ export class ReportingService {
     } finally {
       client.release();
     }
-  }
-
-  async exportSummaryCsv(filter: ReportFilter = {}): Promise<string> {
-    const report = await this.getSummary(filter);
-    return this.toCsv(report);
   }
 
   async exportSummary(filter: ReportFilter = {}): Promise<{ csv: string; businessDate: string }> {
