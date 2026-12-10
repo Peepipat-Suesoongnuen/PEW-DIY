@@ -62,6 +62,40 @@ afterAll(async () => {
 });
 
 describe("F-09 reporting export API", () => {
+  it("uses the configured timezone for request and loan date filters", async () => {
+    const category = `Timezone-${suffix}`;
+    const itemId = `${prefix}-timezone`;
+    await pool.query(
+      `INSERT INTO equipment(id,name,description,category,quantity_total,image_url,catalog_status)
+       VALUES ($1,'Timezone test item','',$2,2,'','ACTIVE')`,
+      [itemId, category],
+    );
+
+    const pendingRequestId = `${prefix}-timezone-pending`;
+    const loanRequestId = `${prefix}-timezone-loan-request`;
+    await pool.query(
+      `INSERT INTO borrowing_requests(id,borrower_id,equipment_id,quantity_requested,created_at,approval_status,expires_at)
+       VALUES
+       ($1,$2,$3,1,'2026-11-30T17:00:00Z','PENDING','2026-12-10T00:00:00Z'),
+       ($4,$2,$3,1,'2026-11-30T17:00:00Z','APPROVED','2026-12-10T00:00:00Z')`,
+      [pendingRequestId, borrowerId, itemId, loanRequestId],
+    );
+    await pool.query(
+      `INSERT INTO loans(id,request_id,quantity_borrowed,checked_out_by,checkout_at,due_on)
+       VALUES ($1,$2,1,$3,'2026-11-30T17:00:00Z','2026-12-02')`,
+      [`${prefix}-timezone-loan`, loanRequestId, custodianId],
+    );
+
+    const summary = await new ReportingService(pool, {
+      timeZone: "America/Los_Angeles",
+      now: () => new Date("2026-11-30T18:00:00Z"),
+    }).getSummary({ category, from: "2026-11-30", to: "2026-11-30" });
+
+    expect(summary.requests.pending_count).toBe(1);
+    expect(summary.requests.checked_out_count).toBe(1);
+    expect(summary.loans.active_count).toBe(1);
+  });
+
   it("filters persisted reports by category and inclusive Bangkok dates, and exports safe CSV", async () => {
     const itemId = `${prefix}-electronics`;
     const otherItemId = `${prefix}-tools`;
