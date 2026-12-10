@@ -49,6 +49,13 @@ describe("PROTECTED_ROUTES registry (TEST-F01-05 route-parameterized)", () => {
     expect(me!.allowedRoles).toEqual(expect.arrayContaining(["BORROWER", "CUSTODIAN"]));
     expect(logout!.allowedRoles).toEqual(expect.arrayContaining(["BORROWER", "CUSTODIAN"]));
   });
+
+  it("restricts report summary and CSV export to Custodians", () => {
+    for (const path of ["/api/reports/summary", "/api/reports/export"]) {
+      const route = PROTECTED_ROUTES.find((r) => r.method === "GET" && r.path === path);
+      expect(route?.allowedRoles).toEqual(["CUSTODIAN"]);
+    }
+  });
 });
 
 describe("requireAuth deny-by-default (AC-F01-05)", () => {

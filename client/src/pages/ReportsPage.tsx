@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Printer } from "lucide-react";
 import { Link } from "react-router-dom";
-import { api, ApiError, type InventoryReportSummary } from "../lib/api";
+import { api, ApiError, type InventoryReportSummary, type ReportFilter } from "../lib/api";
 import { loanPath } from "../lib/paths";
 import { useSession, useUnauthorizedRedirect } from "../lib/session";
 import { Alert } from "../components/Alert";
@@ -33,13 +33,18 @@ export function ReportsPage() {
 
   const [report, setReport] = useState<InventoryReportSummary | null>(null);
   const [error, setError] = useState<{ message: string; requestId?: string } | null>(null);
+  const [category, setCategory] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [filterError, setFilterError] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState<ReportFilter>({});
   const overduePagination = usePagination(report?.overdue_loans ?? [], 10);
   const itemsPagination = usePagination(report?.items ?? [], 10);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (filter: ReportFilter = {}) => {
     setError(null);
     try {
-      const res = await api.getReportSummary();
+      const res = await api.getReportSummary(filter);
       setReport(res.data);
     } catch (cause) {
       if (onUnauthorized(cause)) return;
@@ -69,12 +74,23 @@ export function ReportsPage() {
     <div className="space-y-6">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <BackButton to="/catalog" label="Back to catalog" />
-        {report ? (
-          <Button variant="secondary" onClick={() => window.print()}>
-            <Printer aria-hidden="true" className="h-4 w-4" />
-            <span>Print report</span>
-          </Button>
-        ) : null}
+        <div className="flex flex-wrap gap-2">
+          {report ? (
+            <>
+              <a
+                className="inline-flex items-center justify-center gap-2 rounded-control border border-border bg-white px-4 py-2 text-sm font-medium text-text hover:bg-white/50"
+                href={api.getReportExportUrl(activeFilter)}
+                download
+              >
+                Export CSV
+              </a>
+              <Button variant="secondary" onClick={() => window.print()}>
+                <Printer aria-hidden="true" className="h-4 w-4" />
+                <span>Print report</span>
+              </Button>
+            </>
+          ) : null}
+        </div>
       </div>
 
       <div>
@@ -92,7 +108,7 @@ export function ReportsPage() {
           <Alert tone="danger" requestId={error.requestId}>
             {error.message}
           </Alert>
-          <Button variant="secondary" onClick={() => void load()}>
+          <Button variant="secondary" onClick={() => void load(activeFilter)}>
             Retry
           </Button>
         </div>
@@ -100,6 +116,48 @@ export function ReportsPage() {
         <Loading label="Generating inventory report…" />
       ) : (
         <div className="space-y-6">
+          <Card title="Report filters" className="no-print">
+            <form
+              className="grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto_auto]"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (from && to && from > to) {
+                  setFilterError("From date must not be after to date.");
+                  return;
+                }
+                setFilterError(null);
+                const next = { category: category || undefined, from: from || undefined, to: to || undefined };
+                setActiveFilter(next);
+                void load(next);
+              }}
+            >
+              <label className="text-sm text-text">
+                Category
+                <select className="mt-1 w-full rounded border border-border px-3 py-2" value={category} onChange={(event) => setCategory(event.target.value)}>
+                  <option value="">All categories</option>
+                  {report.categories.map((item) => <option key={item} value={item}>{item}</option>)}
+                </select>
+              </label>
+              <label className="text-sm text-text">
+                From
+                <input className="mt-1 w-full rounded border border-border px-3 py-2" type="date" value={from} onChange={(event) => setFrom(event.target.value)} />
+              </label>
+              <label className="text-sm text-text">
+                To
+                <input className="mt-1 w-full rounded border border-border px-3 py-2" type="date" value={to} onChange={(event) => setTo(event.target.value)} />
+              </label>
+              <Button type="submit" variant="primary">Apply filters</Button>
+              <Button type="button" variant="secondary" onClick={() => {
+                setCategory("");
+                setFrom("");
+                setTo("");
+                setFilterError(null);
+                setActiveFilter({});
+                void load({});
+              }}>Reset</Button>
+            </form>
+            {filterError ? <Alert tone="danger">{filterError}</Alert> : null}
+          </Card>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <MetricBox
               label="Total catalog items"

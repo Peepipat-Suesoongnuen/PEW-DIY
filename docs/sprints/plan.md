@@ -2,8 +2,8 @@
 
 > **Project:** PEW-DIY — D.I.Y. Room Equipment Borrowing System
 > **Deliverable:** D1-04 Part D — Three-Sprint Plan | **Issue:** [#4](https://github.com/Peepipat-Suesoongnuen/PEW-DIY/issues/4)
-> **Status:** Deliverable 2 Baseline (rev 7 — 2026-11-28) | **Language:** English (SRS A-07)
-> **Baseline:** [SRS](../srs.md) rev 8 · [Feature Inventory](../features.md) rev 3 · [Traceability](../traceability.md) rev 4 · [System SDS](../system-sds.md) rev 8
+> **Status:** Deliverable 2 reconciled candidate (rev 9 - 2026-12-10) | **Language:** English (SRS A-07)
+> **Baseline:** [SRS](../srs.md) rev 9 · [Feature Inventory](../features.md) rev 4 · [Traceability](../traceability.md) rev 6 · [System SDS](../system-sds.md) rev 9
 > **Reference:** `project_deliverable_1_v1.pdf` §3.4 · `group_work_specs_v1.pdf` §4, §7
 > Status vocabulary: **Confirmed** (baseline/course backed) · **Proposed** (awaiting team confirmation) · **Open** (decision still required)
 
@@ -28,7 +28,7 @@
 |---|---|---|---|
 | **1** (→ 8 Nov) | Small deployable product: authentication/authorization foundation + one complete domain slice (request → checkout → active loan) with tested business rules and persistence | F-01, F-02, F-03, F-04, F-05, F-10 | Working increment released on `main` with tag; Parts A–F evidence for Deliverable 1 |
 | **2** (→ 29 Nov) | Core expansion under feature engineering contracts: return (request + confirm), overdue + notifications, catalog management (with images & field bounds), search/filter/sort, approval workflow, multi-item bundles, expiration (`7d`/`3d`), queue limits (`5`/`10`), 1–14d duration, loan views/history, printable slip, UI/UX fixes | F-06, F-07, F-08, `A-11`, Finding 05 & `UAT-07` fixes | **Completed & integrated on `main` (`5f82a8e`, `PR #119`)**; Sprint 3 (`F-09`) contracts drafted and initial summary (`AC-F09-01..03` + `expired_count`) implemented & tested (`#106`/`#120`); deployed on GCP Cloud Run (`pewdiy-00010-fd6`) |
-| **3** (→ 13 Dec) | Completion and hardening: remaining reporting (`AC-F09-04` CSV export), `NFR-07` benchmark (`AC-F09-05`), Partner UAT Part B (`#82`), regression, final video & release (scheduled around **1–11 Dec** final exam period) | `F-09` remainder + hardening | Remaining-work plan tracked in Deliverable 2 Part C/E for completion by **13 Dec 2026** |
+| **3** (→ 13 Dec) | Completion and hardening: reporting, `NFR-07`, Partner UAT Part B (`#82`), regression, final video and release (scheduled around **1–11 Dec** final exam period) | `F-09` + hardening | **Candidate verification complete; final delivery remains in progress**: `AC-F09-04` and `AC-F09-05` passed on `sprint/3-staging@94a33e0e80bebcdd3680a1c1fe973d2dd49074df`; partner UAT and promotion/release remain external gates |
 
 Collectively the three sprints cover the entire product baseline (`docs/traceability.md`: 43/43 requirements mapped — `21 FR + 13 BR + 9 NFR`, see §7).
 
@@ -72,7 +72,7 @@ Collectively the three sprints cover the entire product baseline (`docs/traceabi
 
 **Dependencies:** F-06 and F-07 depend on F-05 (loan lifecycle, due dates); F-08 depends on F-02 and F-05. `SRS OQ-03/04/06` and `SRS OQ-02 / A-12` (`Full-return only`) were ratified in `PR #98` (`7e11110`) and implemented across Sprint 2 (`PR #107`–`#116` → `main` `5f82a8e`).
 
-**Expected outcomes:** all Sprint 2 features complete and integrated on `main` (`5f82a8e`, `PR #119`); Sprint 3 (`F-09`) contract defined (`docs/sprints/sprint-3/f-09-inventory-reporting.md`) with summary workflow (`GET /api/reports/summary` + `/reports`, `AC-F09-01..03` + `expired_count`) **implemented and verified** (`#106`/`PR #112` + `PR #120` → `5f82a8e`), while `AC-F09-04` (CSV export) and `AC-F09-05` (`NFR-07` 100-item benchmark) remain scheduled for 13 December; deployed on GCP Cloud Run (`pewdiy-00010-fd6`).
+**Expected outcomes:** all Sprint 2 features complete and integrated on `main` (`5f82a8e`, `PR #119`); Sprint 3 (`F-09`) contract defined (`docs/sprints/sprint-3/f-09-inventory-reporting.md`) with summary workflow (`GET /api/reports/summary` + `/reports`, `AC-F09-01..03` + `expired_count`) **implemented and verified** (`#106`/`PR #112` + `PR #120` → `5f82a8e`). The Deliverable 2 baseline scheduled `AC-F09-04` and `AC-F09-05` for 13 December; both were subsequently verified on candidate `sprint/3-staging@94a33e0` and are not yet promoted to `main`.
 
 **Verification activities:** return/close-accounting tests (BR-09); return atomicity (NFR-06-S2); overdue boundary tests (due date equality is not overdue); catalog-write authorization (BR-06); search; borrower-history isolation (BR-05); full regression of Sprint 1 behavior.
 
@@ -86,14 +86,14 @@ Collectively the three sprints cover the entire product baseline (`docs/traceabi
 
 | Work | Requirements |
 |---|---|
-| F-09 Inventory Reporting | FR-20 (inventory/loan/overdue summaries), NFR-07 (performance baseline, verify here) |
+| F-09 Inventory Reporting | FR-20 (inventory/loan/overdue summaries, filters and CSV export), NFR-07 (performance baseline) |
 | Hardening | Failure handling, UI polish, authorization regression, defect correction from UAT (Lab 6 findings) |
 
 **Dependencies:** F-09 depends on F-06/F-07/F-08 data. Sprint 3 **contracts are drafted during Sprint 2** (Deliverable 2 requires them plus working progress).
 
 **Expected outcomes:** complete verified release (`main` + tag, deployed URL retained for grading); final requirements/test traceability with actual results; final QA/Product DoD evidence; demo video (**length conflict — see §10 OQ; plan ≤ 4 min until clarified**, both students) showing one business rule, one failure/access case, one requirement→test chain; one-page release summary.
 
-**Verification activities:** full regression suite; NFR-07 timing check; UAT re-tests of corrected defects; traceability completeness (baseline coverage, requirement → AC/verification → final result); release readiness checklist.
+**Verification activities:** full regression suite and NFR-07 timing check passed on the staging candidate; automated Finding 05 and F-09 regressions passed locally. Partner UAT re-test, release promotion, final video and release-readiness sign-off remain outstanding and must not be inferred from candidate tests.
 
 ## 6. Dependency and Sequencing Map
 
@@ -114,7 +114,7 @@ Rule: every feature is implemented on a branch from the current sprint staging b
 |---|---|---|
 | 1 | F-01–F-05, F-10 | FR-01–FR-08, FR-11–FR-16(active), BR-01–BR-07, BR-10, BR-11(S1), NFR-01–NFR-06(S1), NFR-08, NFR-09 |
 | 2 | F-06–F-08 (+ S2 extensions) | FR-06(S2), FR-09, FR-10, FR-11–FR-16(S2), FR-17, FR-18, FR-19, FR-21, BR-06(writes), BR-07(S2), BR-08, BR-09, BR-11(S2), BR-12(A-11), BR-13, NFR-04(S2), NFR-06(S2) |
-| 3 | F-09 + hardening | FR-20 (contracts + summary progress in D2), NFR-07 + regression/defect scope |
+| 3 | F-09 + hardening | FR-20 and NFR-07 verified on the staging candidate; partner UAT and release promotion remain gates |
 
 Uncovered requirements: **none** (`docs/traceability.md` §5: 21 FR + 13 BR + 9 NFR all mapped). Return/Overdue/Reporting are allocated across Sprint 2–3 per AC-D-02.
 
@@ -221,3 +221,5 @@ Uncovered requirements: **none** (`docs/traceability.md` §5: 21 FR + 13 BR + 9 
 | 5 — 2026-11-05 | PR #26 review: corrected R-09 from Completed to In Progress / Planned (no release PR staging→main exists; `main` at `7bf6c8d`) and corrected R-04 to claim only revocation persistence (TEST-F01-16 = new store instance on same DB) with application restart / domain-data read-back / redeploy marked untested per C-05; no other rows changed | PR #26 review by L0u1sss; GitHub PR/base state verified; `src/test/auth.test.ts` TEST-F01-16 source |
 | 6 — 2026-11-23 | Reconciled Sprint 2 scope (`A-11` approval workflow, multi-item `request_bundles`, cancellation, 1–14d duration, two-step return notice/confirm, item images, catalog sorting, `BR-13` notifications, print slip, Finding 05 + P4); updated `BR` count to 13 and added post-Lab 5/Lab 6 completion note in §11 | `docs/srs.md` rev 6, `docs/features.md` rev 2, `docs/traceability.md` rev 3, PR #96 merged |
 | 7 — 2026-11-28 | Reconciled Deliverable 2 completion (`main` `5f82a8e`, `pewdiy-00010-fd6`) across Sprint 2 (`F-06`–`F-08`, `A-11`) and Sprint 3 `F-09` summary (`AC-F09-01..03` + `expired_count`); anchored remaining `AC-F09-04`/`05`, Lab 6 Part B (`#82`), and final video/release around the `1–11 Dec` exam period to `13 Dec 2026` | `docs/srs.md` rev 8, `PR #119`, `PR #120` |
+| 8 - 2026-12-09 | Recorded F-09 filter/export integration and initial NFR-07 benchmark evidence | Issue #125 benchmark evidence; PR #129 |
+| 9 - 2026-12-10 | Reconciled Sprint 3 candidate verification at `94a33e0e80bebcdd3680a1c1fe973d2dd49074df`; preserved Lab 6 partner UAT and production promotion as unresolved external/release gates | Targeted regression and benchmark rerun; Lab 6 tracker review |

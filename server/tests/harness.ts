@@ -54,6 +54,7 @@ export const PROTECTED_ROUTE_INVENTORY: ReadonlyArray<{
   { method: "POST", path: "/api/notifications/fixture-notif/read", sampleBody: {} },
   { method: "DELETE", path: "/api/notifications", sampleBody: {} },
   { method: "GET", path: "/api/reports/summary" },
+  { method: "GET", path: "/api/reports/export" },
 ];
 
 export function requireTestDbUrl(): string {
